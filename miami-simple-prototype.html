@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Miami — Pâtisserie en mouvement</title>
+    <style>
+      :root { --blue:#aeb8d1; --ink:#161a42; --violet:#6354a5; --milk:#f2efe6; --line:rgba(22,26,66,.35); }
+      * { box-sizing:border-box; }
+      html { scroll-behavior:smooth; }
+      body { margin:0; background:var(--blue); color:var(--ink); font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; }
+      a { color:inherit; text-decoration:none; }
+      button { font:inherit; }
+      a:focus-visible,button:focus-visible { outline:2px solid var(--violet); outline-offset:4px; }
+      .city-shell { min-height:100vh; padding:20px 24px 32px; }
+      .topbar { display:grid; grid-template-columns:1fr auto 1fr; align-items:start; padding-bottom:16px; border-bottom:1px solid var(--line); font-size:12px; line-height:1.25; }
+      .brand { max-width:15ch; font-weight:700; letter-spacing:-.03em; }
+      .back-link { justify-self:center; }
+      .city-marker { justify-self:end; text-align:right; }
+      .city-head { display:grid; grid-template-columns:1.55fr .45fr; gap:56px; align-items:end; min-height:45vh; padding:42px 0 25px; }
+      .city-head h1 { margin:0; font-size:clamp(8rem,22vw,21rem); font-weight:500; line-height:.67; letter-spacing:-.095em; text-transform:uppercase; }
+      .city-intro { max-width:31ch; margin:0; font-size:1.1rem; line-height:1.15; letter-spacing:-.03em; }
+      .placeholder-note { display:block; margin-top:15px; font-size:11px; opacity:.58; }
+      .bakery-tabs { display:flex; justify-content:flex-end; gap:30px; padding:15px 0 13px; }
+      .bakery-tab { appearance:none; padding:0 0 5px; border:0; border-bottom:2px solid transparent; background:transparent; color:inherit; font-size:13px; cursor:pointer; opacity:.55; }
+      .bakery-tab[aria-selected="true"] { border-bottom-color:currentColor; font-weight:600; opacity:1; }
+      .bakery-panel[hidden] { display:none; }
+      .bakery-overview { display:grid; grid-template-columns:minmax(420px,1fr) minmax(420px,1fr); gap:26px; min-height:54vh; padding-top:22px; }
+      .overview-photo { position:relative; min-height:490px; overflow:hidden; background:var(--violet); }
+      .overview-photo img { width:100%; height:100%; object-fit:cover; filter:saturate(.92) contrast(1.03); }
+      .photo-label { position:absolute; left:14px; bottom:12px; padding:5px 7px; background:var(--milk); font-size:10px; }
+      .overview-copy { display:flex; flex-direction:column; justify-content:space-between; min-height:490px; padding:4px 0 0 12px; }
+      .overview-copy h2 { max-width:9ch; margin:0; font-size:clamp(4rem,8vw,8rem); font-weight:500; line-height:.82; letter-spacing:-.075em; }
+      .overview-bottom { display:grid; grid-template-columns:1.15fr .85fr; gap:34px; padding-top:18px; border-top:1px solid var(--line); }
+      .overview-bottom p { max-width:40ch; margin:0; font-size:15px; line-height:1.35; }
+      .overview-facts { margin:0; padding:0; list-style:none; font-size:11px; }
+      .overview-facts li { padding:7px 0; border-top:1px solid var(--line); }
+      .product-list { margin:82px -24px -32px; background:var(--milk); }
+      .product { display:grid; grid-template-columns:.9fr 1.1fr; gap:clamp(48px,8vw,132px); min-height:100vh; padding:clamp(76px,9vw,132px) 24px; border-top:1px solid var(--line); }
+      .product:nth-child(even) .product-media { order:2; }
+      .product:nth-child(even) .product-content { order:1; }
+      .product-media { align-self:start; position:sticky; top:28px; }
+      .product-photo { position:relative; min-height:620px; overflow:hidden; background:var(--violet); }
+      .product-photo::before { content:""; position:absolute; width:64%; aspect-ratio:1; left:18%; top:13%; border:2px solid rgba(242,239,230,.72); border-radius:48% 52% 56% 44%; transform:rotate(-11deg); }
+      .product-photo::after { content:""; position:absolute; width:53%; height:22%; left:24%; top:40%; border-top:12px double rgba(242,239,230,.42); border-bottom:12px double rgba(242,239,230,.42); transform:rotate(-5deg); }
+      .product-photo span { position:absolute; z-index:1; left:16px; bottom:14px; max-width:29ch; color:var(--milk); font-size:10px; }
+      .product-content h3 { max-width:8ch; margin:0 0 clamp(58px,8vw,110px); font-size:clamp(4rem,8.2vw,8.2rem); font-weight:500; line-height:.81; letter-spacing:-.078em; }
+      .spotlight-parts { display:grid; gap:38px; }
+      .spotlight-part { display:grid; grid-template-columns:.35fr .65fr; gap:25px; padding-top:13px; border-top:1px solid var(--line); }
+      .spotlight-part h4 { margin:0; font-size:12px; font-weight:600; }
+      .spotlight-part p { max-width:45ch; margin:0; font-size:16px; line-height:1.42; }
+      .spotlight-part blockquote { max-width:35ch; margin:0; font-size:clamp(1.45rem,2.5vw,2.5rem); line-height:1.08; letter-spacing:-.04em; }
+      .copy-placeholder { display:grid; gap:11px; width:100%; padding-top:3px; }
+      .copy-placeholder span { display:block; height:9px; background:rgba(22,26,66,.18); }
+      .copy-placeholder span:nth-child(2) { width:92%; }
+      .copy-placeholder span:nth-child(3) { width:75%; }
+      .generic-photo { display:grid; place-items:center; color:var(--milk); font-size:12px; }
+      @media(max-width:800px){
+        .city-shell{padding:16px}.topbar{grid-template-columns:1fr 1fr}.back-link{display:none}.city-head{grid-template-columns:1fr;gap:30px;min-height:54vh}.city-head h1{font-size:29vw}.bakery-tabs{justify-content:flex-start}.bakery-overview,.product{grid-template-columns:1fr}.overview-bottom{grid-template-columns:1fr}.product-list{margin-inline:-16px}.product:nth-child(even) .product-media,.product:nth-child(even) .product-content{order:initial}.product-media{position:static}.product-photo{min-height:480px}.spotlight-part{grid-template-columns:1fr}
+      }
+      @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+    </style>
+  </head>
+  <body>
+    <main class="city-shell">
+      <header class="topbar">
+        <a class="brand" href="hero-prototype.html">Pâtisserie en mouvement</a>
+        <a class="back-link" href="hero-prototype.html">Les trois villes</a>
+        <div class="city-marker">Miami<br />01 / 03</div>
+      </header>
+      <section class="city-head" aria-labelledby="city-title">
+        <h1 id="city-title">Miami</h1>
+        <p class="city-intro">Introduction courte à Miami et à la question culturelle qui relie les deux boulangeries.<span class="placeholder-note">Texte à écrire après validation de la structure.</span></p>
+      </section>
+      <nav class="bakery-tabs" aria-label="Boulangeries de Miami" role="tablist">
+        <button class="bakery-tab" id="flagler-tab" type="button" role="tab" aria-controls="flagler-panel" aria-selected="true" data-panel="flagler-panel">Flagler St. Bakery</button>
+        <button class="bakery-tab" id="caracas-tab" type="button" role="tab" aria-controls="caracas-panel" aria-selected="false" data-panel="caracas-panel">Caracas Bakery</button>
+      </nav>
+      <section class="bakery-panel" id="flagler-panel" role="tabpanel" aria-labelledby="flagler-tab">
+        <section class="bakery-overview" aria-labelledby="flagler-title">
+          <div class="overview-photo"><img src="https://res.cloudinary.com/the-infatuation/image/upload/v1759258425/images/Miami_Four_MarianaTrabanino_iPhoneContent_EDIT_01_gqqsqb.jpg" alt="Photographie temporaire d'un croissant garni de meringue" /><span class="photo-label">Photographie temporaire — à remplacer</span></div>
+          <div class="overview-copy">
+            <h2 id="flagler-title">Flagler St. Bakery</h2>
+            <div class="overview-bottom"><p>Courte présentation de la boulangerie, de Julian Gheiler et de la façon dont son travail associe technique française, histoire de Miami et interprétation personnelle.</p><ul class="overview-facts"><li>Downtown Miami</li><li>Julian Gheiler</li><li>Boulangerie ouverte en 2026</li><li>Influences à expliquer brièvement</li></ul></div>
+          </div>
+        </section>
+        <div class="product-list">
+          <article class="product" aria-labelledby="medianoche-title">
+            <div class="product-media"><div class="product-photo" role="img" aria-label="Emplacement réservé pour une photographie de la medianoche croissant"><span>Photographie vérifiée de la medianoche croissant</span></div></div>
+            <div class="product-content"><h3 id="medianoche-title">Medianoche croissant</h3><div class="spotlight-parts">
+              <section class="spotlight-part"><h4>La base</h4><p>Le croissant français et le sandwich medianoche cubain.</p></section>
+              <section class="spotlight-part"><h4>Ce qui change et pourquoi</h4><div class="copy-placeholder" aria-label="Texte à écrire"><span></span><span></span><span></span></div></section>
+              <section class="spotlight-part"><h4>La voix du boulanger</h4><blockquote>Emplacement pour une citation courte de Julian Gheiler.</blockquote></section>
+            </div></div>
+          </article>
+          <article class="product" aria-labelledby="suspiro-title">
+            <div class="product-media"><div class="product-photo" role="img" aria-label="Emplacement réservé pour une photographie du suspiro limeño croissant"><span>Photographie vérifiée du suspiro limeño croissant</span></div></div>
+            <div class="product-content"><h3 id="suspiro-title">Suspiro limeño croissant</h3><div class="spotlight-parts">
+              <section class="spotlight-part"><h4>La base</h4><p>Le croissant français et le dessert péruvien suspiro a la limeña.</p></section>
+              <section class="spotlight-part"><h4>Ce qui change et pourquoi</h4><div class="copy-placeholder" aria-label="Texte à écrire"><span></span><span></span><span></span></div></section>
+              <section class="spotlight-part"><h4>La voix du boulanger</h4><blockquote>Emplacement pour une citation vérifiée sur le produit.</blockquote></section>
+            </div></div>
+          </article>
+          <article class="product" aria-labelledby="mamey-title">
+            <div class="product-media"><div class="product-photo" role="img" aria-label="Emplacement réservé pour une photographie du mamey matcha"><span>Photographie vérifiée du mamey matcha</span></div></div>
+            <div class="product-content"><h3 id="mamey-title">Mamey matcha</h3><div class="spotlight-parts">
+              <section class="spotlight-part"><h4>La base</h4><p>Le mamey dans la culture cubaine de Miami et le matcha japonais.</p></section>
+              <section class="spotlight-part"><h4>Ce qui change et pourquoi</h4><div class="copy-placeholder" aria-label="Texte à écrire"><span></span><span></span><span></span></div></section>
+              <section class="spotlight-part"><h4>La voix du boulanger</h4><blockquote>Emplacement pour une citation vérifiée sur la boisson.</blockquote></section>
+            </div></div>
+          </article>
+        </div>
+      </section>
+      <section class="bakery-panel" id="caracas-panel" role="tabpanel" aria-labelledby="caracas-tab" hidden>
+        <section class="bakery-overview" aria-labelledby="caracas-title"><div class="overview-photo generic-photo">Photographie de Caracas Bakery</div><div class="overview-copy"><h2 id="caracas-title">Caracas Bakery</h2><div class="overview-bottom"><p>Courte présentation de la boulangerie, de ses fondateurs et de son rapport entre traditions vénézuéliennes, technique française et Miami.</p><ul class="overview-facts"><li>Emplacement à confirmer</li><li>Fondateurs</li><li>Histoire de la boulangerie</li><li>Influences principales</li></ul></div></div></section>
+        <div class="product-list">
+          <article class="product"><div class="product-media"><div class="product-photo"><span>Produit et photographie à sélectionner</span></div></div><div class="product-content"><h3>Produit 1</h3></div></article>
+          <article class="product"><div class="product-media"><div class="product-photo"><span>Produit et photographie à sélectionner</span></div></div><div class="product-content"><h3>Produit 2</h3></div></article>
+          <article class="product"><div class="product-media"><div class="product-photo"><span>Produit et photographie à sélectionner</span></div></div><div class="product-content"><h3>Produit 3</h3></div></article>
+        </div>
+      </section>
+    </main>
+    <script>
+      const tabs=[...document.querySelectorAll('.bakery-tab')];
+      const panels=[...document.querySelectorAll('.bakery-panel')];
+      tabs.forEach(tab=>tab.addEventListener('click',()=>{tabs.forEach(item=>item.setAttribute('aria-selected',String(item===tab)));panels.forEach(panel=>{panel.hidden=panel.id!==tab.dataset.panel;});}));
+      const previewY=new URLSearchParams(window.location.search).get('y');
+      if(previewY!==null){
+        const jump=()=>requestAnimationFrame(()=>window.scrollTo(0,Number(previewY)));
+        if(document.readyState==='complete'){jump();}else{window.addEventListener('load',jump);}
+        setTimeout(jump,200);
+      }
+    </script>
+  </body>
+</html>
