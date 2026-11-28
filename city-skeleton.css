@@ -1,67 +1,71 @@
-:root {
-  --blue: #aeb8d1;
-  --ink: #161a42;
-  --violet: #6354a5;
-  --milk: #f2efe6;
-  --line: rgba(22, 26, 66, 0.35);
+const config = window.CITY_SKELETON;
+const tabsRoot = document.querySelector("#bakery-tabs");
+const panel = document.querySelector("#bakery-panel");
+
+const textPlaceholder = '<div class="copy-placeholder"><span></span><span></span><span></span></div>';
+function photoMarkup(photo, alt, label) {
+  const image = photo
+    ? `<img src="${photo}" alt="${alt || ""}" onerror="this.remove()" />`
+    : "";
+  return `${image}<span>${label}</span>`;
 }
 
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--blue); color: var(--ink); font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
-a { color: inherit; text-decoration: none; }
-button { font: inherit; }
-a:focus-visible, button:focus-visible { outline: 2px solid var(--violet); outline-offset: 4px; }
-.city-shell { min-height: 100vh; padding: 20px 24px 32px; }
-.topbar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; padding-bottom: 16px; border-bottom: 1px solid var(--line); font-size: 12px; line-height: 1.25; }
-.brand { max-width: 15ch; font-weight: 700; letter-spacing: -0.03em; }
-.back-link { justify-self: center; }
-.city-marker { justify-self: end; text-align: right; }
-.city-head { display: grid; grid-template-columns: 1.55fr 0.45fr; gap: 56px; align-items: end; min-height: 45vh; padding: 42px 0 25px; }
-.city-head h1 { margin: 0; font-size: clamp(7rem, 20vw, 19rem); font-weight: 500; line-height: 0.67; letter-spacing: -0.095em; text-transform: uppercase; }
-.city-intro { max-width: 31ch; margin: 0; font-size: 1.1rem; line-height: 1.15; letter-spacing: -0.03em; }
-.placeholder-note { display: block; margin-top: 15px; font-size: 11px; opacity: 0.58; }
-.bakery-tabs { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 14px 28px; padding: 15px 0 13px; }
-.bakery-tab { appearance: none; padding: 0 0 5px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: inherit; font-size: 13px; cursor: pointer; opacity: 0.55; }
-.bakery-tab[aria-selected="true"] { border-bottom-color: currentColor; font-weight: 600; opacity: 1; }
-.bakery-overview { display: grid; grid-template-columns: minmax(420px, 1fr) minmax(420px, 1fr); gap: 26px; min-height: 54vh; padding-top: 22px; }
-.overview-photo { display: grid; place-items: center; min-height: 490px; overflow: hidden; background: var(--violet); color: var(--milk); font-size: 12px; }
-.overview-copy { display: flex; flex-direction: column; justify-content: space-between; min-height: 490px; padding: 4px 0 0 12px; }
-.overview-copy h2 { max-width: 10ch; margin: 0; font-size: clamp(4rem, 7.5vw, 7.6rem); font-weight: 500; line-height: 0.82; letter-spacing: -0.075em; }
-.overview-bottom { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 34px; padding-top: 18px; border-top: 1px solid var(--line); }
-.overview-bottom p { max-width: 40ch; margin: 0; font-size: 15px; line-height: 1.35; }
-.overview-facts { margin: 0; padding: 0; list-style: none; font-size: 11px; }
-.overview-facts li { padding: 7px 0; border-top: 1px solid var(--line); }
-.product-list { margin: 82px -24px -32px; background: var(--milk); }
-.product { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(48px, 8vw, 132px); min-height: 100vh; padding: clamp(76px, 9vw, 132px) 24px; border-top: 1px solid var(--line); }
-.product:nth-child(even) .product-media { order: 2; }
-.product:nth-child(even) .product-content { order: 1; }
-.product-media { align-self: start; position: sticky; top: 28px; }
-.product-photo { position: relative; min-height: 620px; overflow: hidden; background: var(--violet); }
-.product-photo::before { content: ""; position: absolute; width: 64%; aspect-ratio: 1; left: 18%; top: 13%; border: 2px solid rgba(242,239,230,.72); border-radius: 48% 52% 56% 44%; transform: rotate(-11deg); }
-.product-photo::after { content: ""; position: absolute; width: 53%; height: 22%; left: 24%; top: 40%; border-top: 12px double rgba(242,239,230,.42); border-bottom: 12px double rgba(242,239,230,.42); transform: rotate(-5deg); }
-.product-photo span { position: absolute; z-index: 1; left: 16px; bottom: 14px; color: var(--milk); font-size: 10px; }
-.product-content h3 { max-width: 8ch; margin: 0 0 clamp(58px, 8vw, 110px); font-size: clamp(4rem, 8.2vw, 8.2rem); font-weight: 500; line-height: 0.81; letter-spacing: -0.078em; }
-.spotlight-parts { display: grid; gap: 38px; }
-.spotlight-part { display: grid; grid-template-columns: 0.35fr 0.65fr; gap: 25px; padding-top: 13px; border-top: 1px solid var(--line); }
-.spotlight-part h4 { margin: 0; font-size: 12px; }
-.copy-placeholder { display: grid; gap: 11px; width: 100%; padding-top: 3px; }
-.copy-placeholder span { display: block; height: 9px; background: rgba(22,26,66,.18); }
-.copy-placeholder span:nth-child(2) { width: 92%; }
-.copy-placeholder span:nth-child(3) { width: 75%; }
-.quote-placeholder { max-width: 35ch; margin: 0; font-size: clamp(1.45rem, 2.5vw, 2.5rem); line-height: 1.08; letter-spacing: -0.04em; }
-@media(max-width:800px) {
-  .city-shell { padding: 16px; }
-  .topbar { grid-template-columns: 1fr 1fr; }
-  .back-link { display: none; }
-  .city-head { grid-template-columns: 1fr; gap: 30px; min-height: 54vh; }
-  .city-head h1 { font-size: 25vw; }
-  .bakery-tabs { justify-content: flex-start; }
-  .bakery-overview, .product { grid-template-columns: 1fr; }
-  .overview-bottom { grid-template-columns: 1fr; }
-  .product-list { margin-inline: -16px; }
-  .product:nth-child(even) .product-media, .product:nth-child(even) .product-content { order: initial; }
-  .product-media { position: static; }
-  .product-photo { min-height: 480px; }
-  .spotlight-part { grid-template-columns: 1fr; }
+function productMarkup(product, index) {
+  // Un produit peut être un simple nom ("Produit 1")
+  // ou un objet avec du texte : { name, price, base, change, voice, photo, photoAlt }.
+  const item = typeof product === "string" ? { name: product } : product;
+  const base = item.base ? `<p>${item.base}</p>` : textPlaceholder;
+  const change = item.change ? `<p>${item.change}</p>` : textPlaceholder;
+  const voice = item.voice
+    ? `<blockquote>${item.voice}</blockquote>`
+    : '<p class="quote-placeholder">Emplacement pour une citation vérifiée.</p>';
+  const price = item.price ? `<p class="product-price">${item.price}</p>` : "";
+
+  return `
+    <article class="product">
+      <div class="product-media"><div class="product-photo">${photoMarkup(item.photo, item.photoAlt, `Photographie du produit ${index + 1}`)}</div></div>
+      <div class="product-content">
+        <h3>${item.name}</h3>
+        ${price}
+        <div class="spotlight-parts">
+          <section class="spotlight-part"><h4>La base</h4>${base}</section>
+          <section class="spotlight-part"><h4>Ce qui change et pourquoi</h4>${change}</section>
+          <section class="spotlight-part"><h4>${item.voiceLabel || "La voix du boulanger"}</h4>${voice}</section>
+        </div>
+      </div>
+    </article>`;
 }
+
+function renderBakery(index) {
+  const bakery = config.bakeries[index];
+  [...tabsRoot.children].forEach((tab, tabIndex) => tab.setAttribute("aria-selected", String(tabIndex === index)));
+  const intro = bakery.intro
+    ? bakery.intro.map((paragraph) => `<p>${paragraph}</p>`).join("")
+    : `<p>Courte présentation de la boulangerie, du boulanger, de ses influences et de son rapport à ${config.city}.</p>`;
+  const facts = bakery.facts || ["Lieu", "Boulanger ou fondateurs", "Histoire courte", "Influences principales"];
+
+  panel.innerHTML = `
+    <section class="bakery-overview">
+      <div class="overview-photo">${photoMarkup(bakery.photo, bakery.photoAlt, `Photographie de ${bakery.name}`)}</div>
+      <div class="overview-copy">
+        <h2>${bakery.name}</h2>
+        <div class="overview-bottom">
+          <div class="overview-text">${intro}</div>
+          <ul class="overview-facts">${facts.map((fact) => `<li>${fact}</li>`).join("")}</ul>
+        </div>
+      </div>
+    </section>
+    <div class="product-list">${bakery.products.map(productMarkup).join("")}</div>`;
+}
+
+config.bakeries.forEach((bakery, index) => {
+  const button = document.createElement("button");
+  button.className = "bakery-tab";
+  button.type = "button";
+  button.setAttribute("role", "tab");
+  button.textContent = bakery.name;
+  button.addEventListener("click", () => renderBakery(index));
+  tabsRoot.append(button);
+});
+
+renderBakery(config.startIndex || 0);
