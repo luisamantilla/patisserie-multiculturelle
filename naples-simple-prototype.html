@@ -9,11 +9,113 @@
   <body>
     <main class="city-shell">
       <header class="topbar"><a class="brand" href="hero-prototype.html">Pâtisserie en mouvement</a><a class="back-link" href="hero-prototype.html">Les trois villes</a><div class="city-marker">Naples<br />02 / 03</div></header>
-      <section class="city-head"><h1>Naples</h1><p class="city-intro">Introduction courte à Naples, à son public et à la question culturelle qui relie les trois boulangeries.<span class="placeholder-note">Texte à écrire après les visites de Megan.</span></p></section>
+      <section class="city-head"><h1>Naples</h1><p class="city-intro">À Naples, il n'y a pas beaucoup de Français. Selon Sandie, la propriétaire du Café Normandie, il y a environ 1&nbsp;000 Français à Naples et 10&nbsp;000 à Miami. Les clients sont surtout américains. J'ai visité deux marchés du samedi. Ils montrent comment la tradition française change à Naples.</p></section>
       <nav class="bakery-tabs" id="bakery-tabs" aria-label="Boulangeries de Naples" role="tablist"></nav>
       <section id="bakery-panel" role="tabpanel"></section>
     </main>
-    <script>window.CITY_SKELETON={city:"Naples",bakeries:[{name:"Bistro La Baguette",products:["Produit 1","Produit 2","Produit 3"]},{name:"Boulangerie 2 — à confirmer",products:["Produit 1","Produit 2","Produit 3"]},{name:"Boulangerie 3 — à confirmer",products:["Produit 1","Produit 2","Produit 3"]}]};</script>
+    <script>
+      // Petit style pour la source sous une citation.
+      const src = (text) => `<br /><small style="font-size:12px;letter-spacing:0">${text}</small>`;
+
+      window.CITY_SKELETON = {
+        city: "Naples",
+        bakeries: [
+          {
+            name: "Bistro La Baguette",
+            photo: "images/labaguette-facade.jpg",
+            photoAlt: "La tente du marché du samedi devant Bistro La Baguette",
+            intro: [
+              "Je suis allée au marché du samedi de Bistro La Baguette. Il y avait une grande tente blanche et beaucoup de pâtisseries&nbsp;: des quiches, des cannelés, des kouign-amann et des tartes aux fruits. Le restaurant avait déjà des décorations de Noël. La boulangère faisait une sieste dehors, alors je n'ai pas pu lui parler. J'ai lu une interview du chef et des avis de clients.",
+              "Le chef s'appelle Sébastien Maillard. Il vient de Cannes, en France. Avant, sa famille avait un autre restaurant à Naples, Le Lafayette. En 2017, un ouragan a détruit le restaurant. Le chef a ouvert Bistro La Baguette avec presque le même menu. Ses clients sont revenus tout de suite.",
+              "Le marché a beaucoup d'habitués. Selon un avis sur Google, c'est Valérie qui fait les pâtisseries du samedi. Un autre avis dit&nbsp;: «&nbsp;on a l'impression d'être en France&nbsp;»."
+            ],
+            facts: [
+              "3560 Tamiami Trail East, Naples",
+              "Chef Sébastien Maillard, de Cannes",
+              "Ancien restaurant&nbsp;: Le Lafayette",
+              "Marché le samedi matin"
+            ],
+            products: [
+              {
+                name: "Kouign-amann",
+                price: "5,95 $",
+                photo: "images/labaguette-patisseries-2.jpg",
+                photoAlt: "Kouign-amann, cannelés et autres pâtisseries sur le marché",
+                base: "Le kouign-amann vient de Bretagne. C'est une pâtisserie avec beaucoup de beurre et de sucre.",
+                change: "Ici, il a du sucre perlé sur le dessus. La plupart des panneaux du marché sont en anglais, mais quelques noms restent en français, comme «&nbsp;cannelés de Bordeaux&nbsp;». Le français aide à vendre. Selon un avis sur Google, les croissants sont «&nbsp;vraiment meilleurs qu'en France&nbsp;».",
+                voice: "«&nbsp;Je veux représenter mon pays et mon héritage de la meilleure façon possible.&nbsp;»" + src("Sébastien Maillard, dans Naples Illustrated (traduit de l'anglais)")
+              },
+              {
+                name: "Quiches poireaux et épinards",
+                price: "7,50 $ chacune",
+                photo: "images/a-classer-9446.jpg",
+                photoAlt: "Quiche aux poireaux",
+                base: "La quiche vient de Lorraine, en France. La quiche classique a des œufs, de la crème et des lardons. J'ai acheté une quiche aux poireaux et une quiche aux épinards.",
+                change: "Au marché, les quiches sont petites, en pâte feuilletée. Il y a quatre saveurs&nbsp;: lorraine, champignons, poireaux et épinards. Les clients américains aiment beaucoup de garniture. Un client sur Google voulait plus de jambon et de fromage dans sa quiche.",
+                voice: "Le chef dit qu'il est «&nbsp;à l'ancienne&nbsp;». Il cuisine les plats de son enfance." + src("Sébastien Maillard, dans Naples Illustrated (traduit de l'anglais)")
+              },
+              {
+                name: "Pudding de brioche à la pêche",
+                photo: "images/a-classer-9442.jpg",
+                photoAlt: "Pudding de brioche à la pêche",
+                base: "La brioche est un pain français, avec du beurre et des œufs.",
+                change: "Ici, la brioche devient un «&nbsp;bread pudding&nbsp;», un dessert anglais et américain. Il y a des pêches et un dessus croustillant, comme un «&nbsp;crisp&nbsp;» américain. Le marché vend aussi un nouvel «&nbsp;apple roll&nbsp;». Selon des avis sur Google, il y a parfois un croissant à la citrouille.",
+                voiceLabel: "La voix des clients",
+                voice: "Selon un avis sur Google, les croissants aux amandes n'ont pas beaucoup de garniture, mais ce sont les meilleurs croissants de Naples."
+              }
+            ]
+          },
+          {
+            name: "Café Normandie",
+            photo: "images/normandie-marche.jpg",
+            photoAlt: "Le marché du samedi devant le Café Normandie",
+            intro: [
+              "Je suis aussi allée au marché du samedi du Café Normandie. Devant le restaurant, il y avait une grande table de pâtisseries dans des paniers en osier. Il y avait aussi des crêpes. Il y avait beaucoup de choix&nbsp;: des friands, des chaussons, des tartes et des croissants.",
+              "Les propriétaires s'appellent Anthony et Sandie. Ils connaissent beaucoup de clients par leur prénom. Il y a beaucoup d'habitués. Selon Sandie, les meilleures villes pour la pâtisserie française aux États-Unis sont San Francisco et Los Angeles. À Naples, il faut s'adapter.",
+              "Les avis sur Google parlent aussi des habitués. Un client vient au brunch tous les week-ends. Il dit que les saveurs lui rappellent ses voyages en France. Un autre avis dit&nbsp;: «&nbsp;pas besoin d'aller en France&nbsp;»."
+            ],
+            facts: [
+              "3756 Tamiami Trail North, Naples",
+              "Anthony et Sandie, depuis 2020",
+              "Le nom vient du premier propriétaire, normand",
+              "France, Normandie, Amérique latine"
+            ],
+            products: [
+              {
+                name: "Friand goyave et fromage frais",
+                price: "4,50 $",
+                photo: "images/normandie-goyave.jpg",
+                photoAlt: "Friand à la goyave et au fromage frais",
+                base: "Le friand est une petite pâtisserie française en pâte feuilletée. En France, il est souvent salé.",
+                change: "Ici, le friand est sucré, avec de la goyave et du fromage frais. La goyave est un fruit important en Amérique latine. Le fromage frais est plus sucré qu'en France.",
+                voiceLabel: "La voix de la propriétaire",
+                voice: "Sandie m'a expliqué qu'elle a créé ce friand pour la communauté latine de Naples."
+              },
+              {
+                name: "Chausson mangue et chutney",
+                price: "5,50 $",
+                photo: "images/normandie-mangue.jpg",
+                photoAlt: "Chausson à la mangue et au chutney",
+                base: "Le chausson est une pâtisserie française classique, comme le chausson aux pommes.",
+                change: "Ici, il y a de la mangue et du chutney. Ce sont des saveurs d'Asie du Sud. Sur la même table, il y avait aussi un croissant crème brûlée et un friand «&nbsp;French dip&nbsp;». Le «&nbsp;French dip&nbsp;» est un sandwich américain, pas français&nbsp;!",
+                voiceLabel: "La voix de la propriétaire",
+                voice: "Selon Sandie, les pâtisseries aux fruits se vendent très bien. Elles sont plus sucrées que les pâtisseries traditionnelles."
+              },
+              {
+                name: "Tarte normande pommes et cannelle",
+                price: "4,50 $",
+                photo: "images/normandie-tarte.jpg",
+                photoAlt: "Tarte normande aux pommes et à la cannelle",
+                base: "La tarte normande vient de Normandie, une région de France connue pour ses pommes.",
+                change: "Ici, il y a aussi de la cannelle. La tarte reste traditionnelle, et elle est très populaire. Le prix est important pour les clients. Un avis sur Google parle de cuisine française authentique «&nbsp;à un prix raisonnable&nbsp;».",
+                voiceLabel: "La voix de la propriétaire",
+                voice: "Selon Sandie, les clients préfèrent le croissant aux amandes, les pâtisseries aux fruits, la quiche et cette tarte normande."
+              }
+            ]
+          }
+        ]
+      };
+    </script>
     <script src="city-skeleton.js"></script>
   </body>
 </html>

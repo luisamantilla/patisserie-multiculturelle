@@ -25,11 +25,13 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--violet); outlin
 .bakery-tab { appearance: none; padding: 0 0 5px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: inherit; font-size: 13px; cursor: pointer; opacity: 0.55; }
 .bakery-tab[aria-selected="true"] { border-bottom-color: currentColor; font-weight: 600; opacity: 1; }
 .bakery-overview { display: grid; grid-template-columns: minmax(420px, 1fr) minmax(420px, 1fr); gap: 26px; min-height: 54vh; padding-top: 22px; }
-.overview-photo { display: grid; place-items: center; min-height: 490px; overflow: hidden; background: var(--violet); color: var(--milk); font-size: 12px; }
+.overview-photo { position: relative; display: grid; place-items: center; min-height: 490px; overflow: hidden; background: var(--violet); color: var(--milk); font-size: 12px; }
+.overview-photo img, .product-photo img { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; object-fit: cover; filter: saturate(.92) contrast(1.03); }
 .overview-copy { display: flex; flex-direction: column; justify-content: space-between; min-height: 490px; padding: 4px 0 0 12px; }
 .overview-copy h2 { max-width: 10ch; margin: 0; font-size: clamp(4rem, 7.5vw, 7.6rem); font-weight: 500; line-height: 0.82; letter-spacing: -0.075em; }
 .overview-bottom { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 34px; padding-top: 18px; border-top: 1px solid var(--line); }
 .overview-bottom p { max-width: 40ch; margin: 0; font-size: 15px; line-height: 1.35; }
+.overview-text { display: grid; gap: 12px; }
 .overview-facts { margin: 0; padding: 0; list-style: none; font-size: 11px; }
 .overview-facts li { padding: 7px 0; border-top: 1px solid var(--line); }
 .product-list { margin: 82px -24px -32px; background: var(--milk); }
@@ -45,6 +47,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--violet); outlin
 .spotlight-parts { display: grid; gap: 38px; }
 .spotlight-part { display: grid; grid-template-columns: 0.35fr 0.65fr; gap: 25px; padding-top: 13px; border-top: 1px solid var(--line); }
 .spotlight-part h4 { margin: 0; font-size: 12px; }
+.spotlight-part p { max-width: 45ch; margin: 0; font-size: 16px; line-height: 1.42; }
+.spotlight-part blockquote { max-width: 35ch; margin: 0; font-size: clamp(1.25rem, 2.1vw, 2rem); line-height: 1.12; letter-spacing: -0.035em; }
+.product-price { margin: calc(clamp(58px, 8vw, 110px) * -0.7) 0 clamp(40px, 5vw, 70px); font-size: 14px; }
 .copy-placeholder { display: grid; gap: 11px; width: 100%; padding-top: 3px; }
 .copy-placeholder span { display: block; height: 9px; background: rgba(22,26,66,.18); }
 .copy-placeholder span:nth-child(2) { width: 92%; }

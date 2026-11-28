@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Miami | Pâtisserie en mouvement</title>
+    <title>Miami — Pâtisserie en mouvement</title>
     <style>
       :root { --blue:#aeb8d1; --ink:#161a42; --violet:#6354a5; --milk:#f2efe6; --line:rgba(22,26,66,.35); }
       * { box-sizing:border-box; }
@@ -20,8 +20,6 @@
       .city-head { display:grid; grid-template-columns:1.55fr .45fr; gap:56px; align-items:end; min-height:45vh; padding:42px 0 25px; }
       .city-head h1 { margin:0; font-size:clamp(8rem,22vw,21rem); font-weight:500; line-height:.67; letter-spacing:-.095em; text-transform:uppercase; }
       .city-intro { max-width:31ch; margin:0; font-size:1.1rem; line-height:1.15; letter-spacing:-.03em; }
-      .city-intro p { margin:0 0 1em; }
-      .city-intro p:last-child { margin-bottom:0; }
       .placeholder-note { display:block; margin-top:15px; font-size:11px; opacity:.58; }
       .bakery-tabs { display:flex; justify-content:flex-end; gap:30px; padding:15px 0 13px; }
       .bakery-tab { appearance:none; padding:0 0 5px; border:0; border-bottom:2px solid transparent; background:transparent; color:inherit; font-size:13px; cursor:pointer; opacity:.55; }
@@ -30,9 +28,6 @@
       .bakery-overview { display:grid; grid-template-columns:minmax(420px,1fr) minmax(420px,1fr); gap:26px; min-height:54vh; padding-top:22px; }
       .overview-photo { position:relative; min-height:490px; overflow:hidden; background:var(--violet); }
       .overview-photo img { width:100%; height:100%; object-fit:cover; filter:saturate(.92) contrast(1.03); }
-      .overview-photo.storefront img { object-position:center 62%; }
-      .overview-gallery { display:grid; grid-template-columns:1fr 1fr; gap:8px; height:490px; background:transparent; }
-      .overview-gallery img { min-width:0; }
       .photo-label { position:absolute; left:14px; bottom:12px; padding:5px 7px; background:var(--milk); font-size:10px; }
       .overview-copy { display:flex; flex-direction:column; justify-content:space-between; min-height:490px; padding:4px 0 0 12px; }
       .overview-copy h2 { max-width:9ch; margin:0; font-size:clamp(4rem,8vw,8rem); font-weight:500; line-height:.82; letter-spacing:-.075em; }
@@ -40,29 +35,12 @@
       .overview-bottom p { max-width:40ch; margin:0; font-size:15px; line-height:1.35; }
       .overview-facts { margin:0; padding:0; list-style:none; font-size:11px; }
       .overview-facts li { padding:7px 0; border-top:1px solid var(--line); }
-      .bakery-story { display:grid; grid-template-columns:1fr; gap:28px; margin:72px 0 0; padding:74px 0 12px; border-top:1px solid var(--line); }
-      .story-kicker { margin:0; font-size:12px; font-weight:600; }
-      .story-copy { display:grid; gap:68px; width:min(100%,1120px); margin-inline:auto; }
-      .story-gallery { display:grid; grid-template-columns:1fr 1fr; gap:8px; height:430px; margin-bottom:10px; overflow:hidden; }
-      .story-gallery img { display:block; width:100%; height:100%; min-width:0; object-fit:cover; }
-      .story-section { display:grid; grid-template-columns:1fr; gap:16px; width:min(100%,850px); margin-inline:auto; padding-top:14px; border-top:1px solid var(--line); }
-      .story-section h3 { margin:0; font-size:12px; font-weight:600; }
-      .story-text { display:grid; gap:18px; }
-      .story-text p { max-width:68ch; margin:0; font-size:17px; line-height:1.5; }
       .product-list { margin:82px -24px -32px; background:var(--milk); }
       .product { display:grid; grid-template-columns:.9fr 1.1fr; gap:clamp(48px,8vw,132px); min-height:100vh; padding:clamp(76px,9vw,132px) 24px; border-top:1px solid var(--line); }
       .product:nth-child(even) .product-media { order:2; }
       .product:nth-child(even) .product-content { order:1; }
       .product-media { align-self:start; position:sticky; top:28px; }
       .product-photo { position:relative; min-height:620px; overflow:hidden; background:var(--violet); }
-      .product-photo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
-      .product-photo.portrait-photo { width:100%; max-width:430px; min-height:0; margin-inline:auto; aspect-ratio:3 / 4; background:var(--milk); }
-      .product-photo.portrait-photo img { object-fit:contain; }
-      .photo-credit { max-width:430px; margin:8px auto 0; font-size:10px; line-height:1.3; opacity:.68; }
-      .photo-credit a { text-decoration:underline; text-underline-offset:2px; }
-      .product-photo.has-photo::before, .product-photo.has-photo::after { display:none; }
-      .product-photo .focus-pandan { object-position:50% 48%; }
-      .product-photo .focus-mochi { object-position:50% 50%; }
       .product-photo::before { content:""; position:absolute; width:64%; aspect-ratio:1; left:18%; top:13%; border:2px solid rgba(242,239,230,.72); border-radius:48% 52% 56% 44%; transform:rotate(-11deg); }
       .product-photo::after { content:""; position:absolute; width:53%; height:22%; left:24%; top:40%; border-top:12px double rgba(242,239,230,.42); border-bottom:12px double rgba(242,239,230,.42); transform:rotate(-5deg); }
       .product-photo span { position:absolute; z-index:1; left:16px; bottom:14px; max-width:29ch; color:var(--milk); font-size:10px; }
@@ -72,23 +50,13 @@
       .spotlight-part h4 { margin:0; font-size:12px; font-weight:600; }
       .spotlight-part p { max-width:45ch; margin:0; font-size:16px; line-height:1.42; }
       .spotlight-part blockquote { max-width:35ch; margin:0; font-size:clamp(1.45rem,2.5vw,2.5rem); line-height:1.08; letter-spacing:-.04em; }
-      .cultural-analysis { margin:0 -24px -32px; padding:clamp(82px,10vw,150px) 24px; border-top:1px solid var(--line); background:var(--blue); }
-      .analysis-heading { display:grid; grid-template-columns:1fr; justify-items:center; gap:18px; margin-bottom:74px; text-align:center; }
-      .analysis-heading p { margin:0; font-size:12px; font-weight:600; }
-      .analysis-heading h3 { max-width:none; margin:0; font-size:clamp(4rem,8.2vw,8rem); font-weight:500; line-height:.82; letter-spacing:-.075em; }
-      .analysis-media { display:grid; grid-template-columns:1fr 1fr; gap:8px; align-items:start; width:min(100%,1200px); margin:0 auto 72px; }
-      .analysis-media img { display:block; width:100%; height:auto; max-height:70vh; object-fit:contain; object-position:left top; }
-      .analysis-copy { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(48px,8vw,120px); width:min(100%,1100px); margin-inline:auto; }
-      .analysis-part { display:grid; align-content:start; gap:20px; padding-top:14px; border-top:1px solid var(--line); }
-      .analysis-part h4 { margin:0 0 8px; font-size:12px; font-weight:600; }
-      .analysis-part p { max-width:47ch; margin:0; font-size:16px; line-height:1.5; }
       .copy-placeholder { display:grid; gap:11px; width:100%; padding-top:3px; }
       .copy-placeholder span { display:block; height:9px; background:rgba(22,26,66,.18); }
       .copy-placeholder span:nth-child(2) { width:92%; }
       .copy-placeholder span:nth-child(3) { width:75%; }
       .generic-photo { display:grid; place-items:center; color:var(--milk); font-size:12px; }
       @media(max-width:800px){
-        .city-shell{padding:16px}.topbar{grid-template-columns:1fr 1fr}.back-link{display:none}.city-head{grid-template-columns:1fr;gap:30px;min-height:54vh}.city-head h1{font-size:29vw}.bakery-tabs{justify-content:flex-start}.bakery-overview,.product{grid-template-columns:1fr}.overview-bottom{grid-template-columns:1fr}.bakery-story,.story-section,.analysis-heading,.analysis-copy{grid-template-columns:1fr}.story-copy{gap:40px}.story-gallery{height:460px}.overview-gallery{height:540px;min-height:540px}.product-list{margin-inline:-16px}.product:nth-child(even) .product-media,.product:nth-child(even) .product-content{order:initial}.product-media{position:static}.product-photo{min-height:480px}.product-photo.portrait-photo{max-width:340px;min-height:0}.spotlight-part{grid-template-columns:1fr}.cultural-analysis{margin-inline:-16px}.analysis-media{grid-template-columns:1fr}.analysis-media,.analysis-copy{margin-left:0}
+        .city-shell{padding:16px}.topbar{grid-template-columns:1fr 1fr}.back-link{display:none}.city-head{grid-template-columns:1fr;gap:30px;min-height:54vh}.city-head h1{font-size:29vw}.bakery-tabs{justify-content:flex-start}.bakery-overview,.product{grid-template-columns:1fr}.overview-bottom{grid-template-columns:1fr}.product-list{margin-inline:-16px}.product:nth-child(even) .product-media,.product:nth-child(even) .product-content{order:initial}.product-media{position:static}.product-photo{min-height:480px}.spotlight-part{grid-template-columns:1fr}
       }
       @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
     </style>
@@ -102,10 +70,7 @@
       </header>
       <section class="city-head" aria-labelledby="city-title">
         <h1 id="city-title">Miami</h1>
-        <div class="city-intro">
-          <p>À Miami, il est difficile de séparer la nourriture de l’histoire migratoire de la ville. Les traditions cubaines, vénézuéliennes, caribéennes, européennes et asiatiques y circulent côte à côte. Les boulangeries deviennent ainsi des espaces où ces influences se rencontrent et se transforment.</p>
-          <p>À travers Flagler St. Bakery et Caracas Bakery, cette section examine comment les techniques de la pâtisserie française sont réinterprétées à travers les goûts, les souvenirs et les communautés de Miami. Il ne s’agit pas seulement d’adapter des classiques français au public américain, mais aussi de comprendre comment chaque boulanger utilise ces techniques pour exprimer sa propre culture et celle de la ville.</p>
-        </div>
+        <p class="city-intro">Introduction courte à Miami et à la question culturelle qui relie les deux boulangeries.<span class="placeholder-note">Texte à écrire après validation de la structure.</span></p>
       </section>
       <nav class="bakery-tabs" aria-label="Boulangeries de Miami" role="tablist">
         <button class="bakery-tab" id="flagler-tab" type="button" role="tab" aria-controls="flagler-panel" aria-selected="true" data-panel="flagler-panel">Flagler St. Bakery</button>
@@ -113,94 +78,38 @@
       </nav>
       <section class="bakery-panel" id="flagler-panel" role="tabpanel" aria-labelledby="flagler-tab">
         <section class="bakery-overview" aria-labelledby="flagler-title">
-          <div class="overview-photo storefront"><img src="assets/flagler/storefront.jpg" alt="Façade de Flagler St. Bakery à Downtown Miami" /></div>
+          <div class="overview-photo"><img src="https://res.cloudinary.com/the-infatuation/image/upload/v1759258425/images/Miami_Four_MarianaTrabanino_iPhoneContent_EDIT_01_gqqsqb.jpg" alt="Photographie temporaire d'un croissant garni de meringue" /><span class="photo-label">Photographie temporaire — à remplacer</span></div>
           <div class="overview-copy">
             <h2 id="flagler-title">Flagler St. Bakery</h2>
-            <div class="overview-bottom"><p>Une boulangerie où différentes traditions existent côte à côte et se transforment mutuellement.</p><ul class="overview-facts"><li>Downtown Miami</li><li>Julian Gheiler</li><li>Ouverte en 2026</li><li>Miami, France, Cuba et Asie</li></ul></div>
-          </div>
-        </section>
-        <section class="bakery-story" aria-label="Présentation de Flagler St. Bakery">
-          <p class="story-kicker">La boulangerie</p>
-          <div class="story-copy">
-            <div class="story-gallery" aria-label="Vitrine de Flagler St. Bakery">
-              <img src="assets/flagler/display-case-01.jpg" alt="Viennoiseries dans la vitrine de Flagler St. Bakery" />
-              <img src="assets/flagler/display-case-02.jpg" alt="Sélection de viennoiseries dans la vitrine de Flagler St. Bakery" />
-            </div>
-            <section class="story-section">
-              <h3>Première impression</h3>
-              <div class="story-text">
-                <p>Lorsque je suis entrée chez Flagler St. Bakery, je suis immédiatement tombée sous le charme de tout ce qui m’entourait. J’étais venue chercher avant tout le <em>medianoche croissant</em>, la création dont j’avais entendu parler dans plusieurs entretiens avec le fondateur, Julian Gheiler. Ce jour-là, pourtant, il n’était pas disponible. Cette absence m’a obligée à regarder le reste de la vitrine plus attentivement. C’est précisément là que la boulangerie est devenue plus intéressante à mes yeux.</p>
-                <p>Le menu ne présentait pas une seule rencontre entre la pâtisserie française et la culture cubaine. Il formait plutôt une constellation de références culinaires. On y trouvait du <em>pan de cristal</em>, du jambon-beurre et du pan bagnat, mais aussi du pandan, du mochi et du hojicha, un thé japonais torréfié. Flagler St. Bakery semblait ainsi raconter Miami non comme une ville appartenant à une seule culture, mais comme un lieu où différentes traditions existent côte à côte et se transforment mutuellement.</p>
-              </div>
-            </section>
-            <section class="story-section">
-              <h3>Julian Gheiler</h3>
-              <div class="story-text">
-                <p>Julian, que j’avais déjà vu dans plusieurs entretiens en ligne, se trouvait lui-même à la boulangerie. Il était chaleureux, accessible et disposé à répondre à mes questions. Cette rencontre m’a permis de comprendre que les combinaisons présentes dans la vitrine ne relevaient pas seulement d’une stratégie commerciale ou d’une tendance. Elles semblaient également refléter sa curiosité personnelle et sa manière de concevoir la boulangerie comme un espace d’expérimentation.</p>
-              </div>
-            </section>
-            <section class="story-section">
-              <h3>Le quartier</h3>
-              <div class="story-text">
-                <p>Le choix de Downtown Miami est significatif. Flagler St. Bakery se trouve dans un quartier avec lequel la ville entretient une relation complexe. Longtemps perçu comme délaissé ou en déclin, Downtown fait aujourd’hui l’objet de nouveaux investissements et d’un processus de réaménagement qui soulève aussi des préoccupations liées à la gentrification. La boulangerie participe à cette nouvelle image du quartier: historique mais contemporaine, locale mais destinée à circuler sur les réseaux sociaux, ancrée dans Miami mais ouverte à des influences internationales.</p>
-              </div>
-            </section>
+            <div class="overview-bottom"><p>Courte présentation de la boulangerie, de Julian Gheiler et de la façon dont son travail associe technique française, histoire de Miami et interprétation personnelle.</p><ul class="overview-facts"><li>Downtown Miami</li><li>Julian Gheiler</li><li>Boulangerie ouverte en 2026</li><li>Influences à expliquer brièvement</li></ul></div>
           </div>
         </section>
         <div class="product-list">
-          <article class="product" aria-labelledby="pandan-title">
-            <div class="product-media"><div class="product-photo portrait-photo has-photo"><img class="focus-pandan" src="assets/flagler/pandan-coconut-bow-tie.jpg" alt="Pandan coconut bow tie de Flagler St. Bakery" /></div></div>
-            <div class="product-content"><h3 id="pandan-title">Pandan coconut bow tie</h3><div class="spotlight-parts">
-              <section class="spotlight-part"><h4>La dégustation</h4><p>J’ai essayé le <em>pandan coconut bow tie</em>, et j’ai été à la fois surprise et ravie. Il ne ressemblait à rien de ce que j’avais goûté auparavant. La mie était tendre à l’intérieur, tandis que l’extérieur était croustillant et sucré. Au centre, la viennoiserie était garnie d’une crème au pandan et à la noix de coco.</p></section>
-              <section class="spotlight-part"><h4>La préparation</h4><p>Lorsque j’ai demandé à Julian comment cette crème était préparée, il m’a expliqué que les feuilles de pandan étaient mises à infuser, puis que cette infusion était incorporée à une crème fouettée.</p></section>
-              <section class="spotlight-part"><h4>Ce que cela révèle</h4><p>Le pandan est utilisé dans de nombreuses cuisines d’Asie du Sud-Est. Ici, cette saveur est placée dans une forme de viennoiserie plus familière. Ce produit montre que Flagler ne mélange pas seulement les traditions française et cubaine. La boulangerie fait également entrer d’autres influences culturelles dans son travail de la pâtisserie.</p></section>
-            </div></div>
-          </article>
-          <article class="product" aria-labelledby="mochi-title">
-            <div class="product-media"><div class="product-photo portrait-photo has-photo"><img class="focus-mochi" src="assets/flagler/pumpkin-butter-mochi.jpg" alt="Pumpkin butter mochi de Flagler St. Bakery" /></div></div>
-            <div class="product-content"><h3 id="mochi-title">Pumpkin butter mochi</h3><div class="spotlight-parts">
-              <section class="spotlight-part"><h4>La dégustation</h4><p>J’ai aussi essayé le <em>pumpkin butter mochi</em>. Cela m’a particulièrement surprise, car la première fois que j’avais goûté du butter mochi, c’était grâce à ce cours. Le retrouver de manière inattendue dans cette boulangerie a créé un lien direct entre ce que nous avions étudié et mon expérience à Miami.</p></section>
-              <section class="spotlight-part"><h4>Texture et origine</h4><p>Il était très moelleux à l’intérieur, légèrement croustillant à l’extérieur et sucré. Le butter mochi est un gâteau associé à Hawaï et préparé avec du <em>mochiko</em>, une farine de riz gluant issue de la tradition japonaise du mochi. Chez Flagler, il est combiné au <em>pumpkin butter</em>, une saveur très liée à l’automne aux États-Unis.</p></section>
-              <section class="spotlight-part"><h4>Ce que cela révèle</h4><p>Contrairement au <em>pandan coconut bow tie</em>, le butter mochi n’utilise pas une forme de pâtisserie française. Il conserve sa propre texture et sa propre structure. Sa présence montre que les différentes traditions de la boulangerie peuvent exister côte à côte sans devoir toutes être transformées en croissants ou en viennoiseries.</p></section>
-              <section class="spotlight-part"><h4>Le mamey matcha</h4><div class="story-text"><p>À côté des pâtisseries, j’ai également remarqué le <em>mamey matcha</em>. La boisson associe le matcha japonais au mamey, un fruit tropical très présent dans les jus et les batidos cubains de Miami. Le menu indique qu’elle est préparée avec du matcha glacé, du lait, un sirop de mamey et une mousse froide au mamey.</p><p>Cette combinaison résume une grande partie de ce qui m’a intriguée chez Flagler. Une saveur liée au Miami cubain rencontre un ingrédient japonais devenu très visible dans les cafés contemporains. Le résultat ne remplace pas une culture par une autre. Il montre plutôt comment elles peuvent exister dans le même produit et créer quelque chose qui appartient particulièrement à Miami.</p></div></section>
-            </div></div>
-          </article>
           <article class="product" aria-labelledby="medianoche-title">
-            <div class="product-media">
-              <div class="product-photo has-photo"><img src="assets/flagler/medianoche-croissant.webp" alt="Medianoche croissant de Flagler St. Bakery" /></div>
-              <p class="photo-credit">Photo: Cleveland Jennings, <a href="https://www.theinfatuation.com/miami/reviews/flagler-st-bakery" target="_blank" rel="noreferrer">The Infatuation</a></p>
-            </div>
+            <div class="product-media"><div class="product-photo" role="img" aria-label="Emplacement réservé pour une photographie de la medianoche croissant"><span>Photographie vérifiée de la medianoche croissant</span></div></div>
             <div class="product-content"><h3 id="medianoche-title">Medianoche croissant</h3><div class="spotlight-parts">
-              <section class="spotlight-part"><h4>La référence</h4><p>Même si je n’ai pas trouvé le <em>medianoche croissant</em> lors de ma visite, il reste essentiel à l’identité de Flagler St. Bakery. La medianoche cubaine est généralement composée de porc rôti, de jambon, de fromage suisse, de cornichons et de moutarde, servis dans un pain doux et moelleux. Chez Flagler, ces mêmes éléments sont placés dans un croissant feuilleté et croustillant.</p></section>
-              <section class="spotlight-part"><h4>La voix du boulanger</h4><blockquote>« It’s kind of like the medianoche sandwich, but in a crispy, cross-laminated croissant version. »</blockquote></section>
-              <section class="spotlight-part"><h4>Ce que cela révèle</h4><p>Le produit conserve une référence cubaine immédiatement reconnaissable à Miami, tout en la faisant passer à travers la technique française du feuilletage. Il ne rend pas la cuisine cubaine plus américaine, puisque celle-ci fait déjà partie de la culture de Miami et des États-Unis. Il lui donne plutôt une nouvelle forme, une nouvelle texture et une nouvelle manière de circuler dans le monde de la pâtisserie contemporaine.</p></section>
+              <section class="spotlight-part"><h4>La base</h4><p>Le croissant français et le sandwich medianoche cubain.</p></section>
+              <section class="spotlight-part"><h4>Ce qui change et pourquoi</h4><div class="copy-placeholder" aria-label="Texte à écrire"><span></span><span></span><span></span></div></section>
+              <section class="spotlight-part"><h4>La voix du boulanger</h4><blockquote>Emplacement pour une citation courte de Julian Gheiler.</blockquote></section>
+            </div></div>
+          </article>
+          <article class="product" aria-labelledby="suspiro-title">
+            <div class="product-media"><div class="product-photo" role="img" aria-label="Emplacement réservé pour une photographie du suspiro limeño croissant"><span>Photographie vérifiée du suspiro limeño croissant</span></div></div>
+            <div class="product-content"><h3 id="suspiro-title">Suspiro limeño croissant</h3><div class="spotlight-parts">
+              <section class="spotlight-part"><h4>La base</h4><p>Le croissant français et le dessert péruvien suspiro a la limeña.</p></section>
+              <section class="spotlight-part"><h4>Ce qui change et pourquoi</h4><div class="copy-placeholder" aria-label="Texte à écrire"><span></span><span></span><span></span></div></section>
+              <section class="spotlight-part"><h4>La voix du boulanger</h4><blockquote>Emplacement pour une citation vérifiée sur le produit.</blockquote></section>
+            </div></div>
+          </article>
+          <article class="product" aria-labelledby="mamey-title">
+            <div class="product-media"><div class="product-photo" role="img" aria-label="Emplacement réservé pour une photographie du mamey matcha"><span>Photographie vérifiée du mamey matcha</span></div></div>
+            <div class="product-content"><h3 id="mamey-title">Mamey matcha</h3><div class="spotlight-parts">
+              <section class="spotlight-part"><h4>La base</h4><p>Le mamey dans la culture cubaine de Miami et le matcha japonais.</p></section>
+              <section class="spotlight-part"><h4>Ce qui change et pourquoi</h4><div class="copy-placeholder" aria-label="Texte à écrire"><span></span><span></span><span></span></div></section>
+              <section class="spotlight-part"><h4>La voix du boulanger</h4><blockquote>Emplacement pour une citation vérifiée sur la boisson.</blockquote></section>
             </div></div>
           </article>
         </div>
-        <section class="cultural-analysis" aria-labelledby="analysis-title">
-          <div class="analysis-heading">
-            <p>Conclusion</p>
-            <h3 id="analysis-title">Analyse culturelle</h3>
-          </div>
-          <figure class="analysis-media">
-            <img src="assets/flagler/pandan-mochi-mamey.jpg" alt="Pandan coconut bow tie, pumpkin butter mochi et mamey matcha dégustés chez Flagler St. Bakery" />
-            <img src="assets/flagler/menu.jpg" alt="Menu manuscrit de Flagler St. Bakery présentant cafés, matchas, sandwichs et pains" />
-          </figure>
-          <div class="analysis-copy">
-            <section class="analysis-part">
-              <h4>Miami, une culture de synthèse</h4>
-              <p>Flagler St. Bakery parle directement de Miami, de sa culture et de ce qu’elle est en train de devenir. La ville est de plus en plus marquée par une synthèse culturelle dans laquelle les traditions ne restent pas séparées. Elles existent côte à côte, circulent entre différentes communautés et finissent par se transformer mutuellement.</p>
-              <p>Miami vit et respire la culture latino-américaine. L’influence cubaine est particulièrement visible dans son histoire, sa langue et sa cuisine. Le <em>medianoche croissant</em> rend cette présence visible en incorporant un classique cubain de Miami à une technique française. Pourtant, ma visite chez Flagler m’a appris que la culture de Miami ne peut pas être réduite à son identité latino-américaine.</p>
-              <p>Le pandan, le mochi et le hojicha révèlent aussi la présence et l’influence des cultures asiatiques. D’autres produits évoquent les Caraïbes, la France, la Catalogne et différentes traditions européennes. La boulangerie rassemble ainsi plusieurs dimensions de Miami dans un même espace.</p>
-            </section>
-            <section class="analysis-part">
-              <h4>Une boulangerie portée par sa ville</h4>
-              <p>À mes yeux, il serait presque impossible d’ouvrir une boulangerie française à Miami et de fonctionner comme si elle était séparée de la culture locale. Une boulangerie dépend du public auquel elle offre ses services et de la communauté qui soutient son activité. Rendre hommage à cette communauté devient donc une partie essentielle de son identité.</p>
-              <p>Chez Flagler, cet hommage ne consiste pas à ajouter une seule saveur cubaine à un menu français. Il apparaît dans toute la variété de la vitrine. La pâtisserie française devient un point de départ qui peut rencontrer des références cubaines, asiatiques, caribéennes, américaines et européennes.</p>
-              <p>Cette synthèse reflète aussi l’interprétation personnelle de Julian. C’est sa curiosité qui relie ces traditions et transforme la boulangerie en espace d’expérimentation. Flagler St. Bakery représente ainsi une ville dont l’identité devient de plus en plus entremêlée, internationale et difficile à enfermer dans une seule catégorie culturelle.</p>
-            </section>
-          </div>
-        </section>
       </section>
       <section class="bakery-panel" id="caracas-panel" role="tabpanel" aria-labelledby="caracas-tab" hidden>
         <section class="bakery-overview" aria-labelledby="caracas-title"><div class="overview-photo generic-photo">Photographie de Caracas Bakery</div><div class="overview-copy"><h2 id="caracas-title">Caracas Bakery</h2><div class="overview-bottom"><p>Courte présentation de la boulangerie, de ses fondateurs et de son rapport entre traditions vénézuéliennes, technique française et Miami.</p><ul class="overview-facts"><li>Emplacement à confirmer</li><li>Fondateurs</li><li>Histoire de la boulangerie</li><li>Influences principales</li></ul></div></div></section>
