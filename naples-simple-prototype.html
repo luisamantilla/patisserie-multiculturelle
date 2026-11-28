@@ -9,11 +9,72 @@
   <body>
     <main class="city-shell">
       <header class="topbar"><a class="brand" href="hero-prototype.html">Pâtisserie en mouvement</a><a class="back-link" href="hero-prototype.html">Les trois villes</a><div class="city-marker">Naples<br />02 / 03</div></header>
-      <section class="city-head"><h1>Naples</h1><p class="city-intro">Introduction courte à Naples, à son public et à la question culturelle qui relie les trois boulangeries.<span class="placeholder-note">Texte à écrire après les visites de Megan.</span></p></section>
+      <section class="city-head"><h1>Naples</h1><p class="city-intro">À Naples, la communauté française est petite. Selon Sandie, propriétaire du Café Normandie, il y a environ 1&nbsp;000 Français à Naples, contre 10&nbsp;000 à Miami. Les clients des pâtisseries françaises sont donc surtout américains. Ici, la tradition française doit plaire à une clientèle locale, fidèle et souvent saisonnière.</p></section>
       <nav class="bakery-tabs" id="bakery-tabs" aria-label="Boulangeries de Naples" role="tablist"></nav>
       <section id="bakery-panel" role="tabpanel"></section>
     </main>
-    <script>window.CITY_SKELETON={city:"Naples",bakeries:[{name:"Bistro La Baguette",products:["Produit 1","Produit 2","Produit 3"]},{name:"Boulangerie 2 — à confirmer",products:["Produit 1","Produit 2","Produit 3"]},{name:"Boulangerie 3 — à confirmer",products:["Produit 1","Produit 2","Produit 3"]}]};</script>
+    <script>
+      window.CITY_SKELETON = {
+        city: "Naples",
+        startIndex: 1,
+        bakeries: [
+          {
+            name: "Bistro La Baguette",
+            products: ["Produit 1", "Produit 2", "Produit 3"]
+          },
+          {
+            name: "Café Normandie",
+            photo: "images/normandie-marche.jpg",
+            photoAlt: "Le marché du samedi devant le Café Normandie",
+            intro: [
+              "Un samedi matin, je suis allée au marché du Café Normandie. Devant le restaurant, il y avait une grande table de pâtisseries et une station de crêpes. Le choix était immense&nbsp;: des friands, des chaussons, des tartes et des croissants.",
+              "Les propriétaires, Anthony et Sandie, connaissent beaucoup de clients par leur prénom. On sent que c'est un lieu d'habitués. Selon Sandie, les meilleures villes américaines pour la pâtisserie française sont San Francisco et Los Angeles. À Naples, il faut s'adapter."
+            ],
+            facts: [
+              "3756 Tamiami Trail North, Naples",
+              "Anthony et Sandie, depuis décembre 2020",
+              "Nom gardé en hommage au fondateur normand",
+              "France, Normandie, Amérique latine"
+            ],
+            products: [
+              {
+                name: "Friand goyave et fromage frais",
+                price: "4,50 $",
+                photo: "images/normandie-goyave.jpg",
+                photoAlt: "Friand à la goyave et au fromage frais",
+                base: "Le friand est une petite pâtisserie française en pâte feuilletée. En France, il est souvent salé.",
+                change: "Ici, le friand est sucré, avec de la goyave et du fromage frais. La goyave est un fruit très présent dans les cuisines d'Amérique latine. Le fromage frais est aussi plus sucré qu'en France.",
+                voiceLabel: "La voix de la propriétaire",
+                voice: "Sandie m'a expliqué qu'elle a créé ce friand pour la communauté latine de Naples."
+              },
+              {
+                name: "Chausson mangue et chutney",
+                price: "5,50 $",
+                photo: "images/normandie-mangue.jpg",
+                photoAlt: "Chausson à la mangue et au chutney",
+                base: "Le chausson est une pâtisserie française classique, comme le chausson aux pommes.",
+                change: "Ici, la garniture est à la mangue et au chutney, une saveur venue d'Asie du Sud. C'est un exemple des influences d'autres cultures au Café Normandie.",
+                voiceLabel: "La voix de la propriétaire",
+                voice: "Selon Sandie, les pâtisseries aux fruits se vendent très bien, et elles sont plus sucrées que les pâtisseries traditionnelles."
+              },
+              {
+                name: "Tarte normande pommes et cannelle",
+                photo: "images/normandie-tarte.jpg",
+                photoAlt: "Tarte normande aux pommes et à la cannelle",
+                base: "La tarte normande vient de Normandie, une région de France connue pour ses pommes.",
+                change: "La version du Café Normandie ajoute de la cannelle. Elle reste proche de la tradition, et elle est très populaire.",
+                voiceLabel: "La voix de la propriétaire",
+                voice: "Selon Sandie, les clients préfèrent le croissant aux amandes, les pâtisseries aux fruits, la quiche et cette tarte normande."
+              }
+            ]
+          },
+          {
+            name: "Boulangerie 3 — à confirmer",
+            products: ["Produit 1", "Produit 2", "Produit 3"]
+          }
+        ]
+      };
+    </script>
     <script src="city-skeleton.js"></script>
   </body>
 </html>
