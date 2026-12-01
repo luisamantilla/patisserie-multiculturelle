@@ -85,9 +85,9 @@
         top: 15%;
         left: 24px;
         right: auto;
-        width: 60vw;
+        width: 82vw;
         margin: 0;
-        font-size: clamp(4.8rem, 8.1vw, 8.4rem);
+        font-size: clamp(4.4rem, 6.6vw, 7.5rem);
         font-weight: 500;
         line-height: 0.8;
         letter-spacing: -0.085em;
@@ -113,13 +113,14 @@
       .photo-main {
         position: absolute;
         z-index: 0;
-        top: 17%;
-        right: 3%;
+        top: 24%;
+        right: 2%;
         left: auto;
-        width: 35vw;
-        max-width: 560px;
-        height: 66vh;
-        min-height: 500px;
+        width: 49vw;
+        max-width: 760px;
+        height: min(36.75vw, 570px);
+        min-height: 0;
+        aspect-ratio: 4 / 3;
         overflow: hidden;
         background: #d1d4df;
         transform:
@@ -142,36 +143,6 @@
 
       .photo-main img {
         object-position: 48% center;
-      }
-
-      .city-index {
-        position: absolute;
-        z-index: 4;
-        left: 24px;
-        bottom: 24px;
-        display: grid;
-        grid-template-columns: auto auto;
-        gap: 6px 38px;
-        font-size: 12px;
-      }
-
-      .city-index strong {
-        font-weight: 600;
-      }
-
-      .city-index a {
-        width: fit-content;
-        border-bottom: 1px solid transparent;
-        font-weight: 600;
-      }
-
-      .city-index a:hover,
-      .city-index a:focus-visible {
-        border-bottom-color: currentColor;
-      }
-
-      .city-index span {
-        opacity: 0.68;
       }
 
       .question {
@@ -236,10 +207,70 @@
         background: currentColor;
       }
 
-      .after-stage {
-        height: 22vh;
-        min-height: 160px;
+      .project-intro {
+        display: grid;
+        grid-template-columns: 0.6fr 1.4fr;
+        gap: clamp(48px, 9vw, 150px);
+        padding: clamp(82px, 10vw, 150px) 24px;
+        background: var(--blue);
+        color: var(--ink);
+      }
+
+      .project-intro h2 {
+        max-width: 8ch;
+        margin: 0;
+        font-size: clamp(3.6rem, 7vw, 7.4rem);
+        font-weight: 500;
+        line-height: 0.82;
+        letter-spacing: -0.075em;
+      }
+
+      .project-intro-copy {
+        display: grid;
+        gap: 22px;
+        max-width: 760px;
+        padding-top: 10px;
+      }
+
+      .project-intro-copy p {
+        max-width: 63ch;
+        margin: 0;
+        font-size: clamp(1.05rem, 1.45vw, 1.35rem);
+        line-height: 1.42;
+      }
+
+      .project-intro-copy .intro-lead {
+        max-width: 46ch;
+        font-size: clamp(1.35rem, 2.15vw, 2.1rem);
+        line-height: 1.12;
+        letter-spacing: -0.04em;
+      }
+
+      .project-city-links {
+        display: grid;
+        grid-template-columns: repeat(3, 148px);
+        gap: 18px;
+        margin-top: 18px;
+      }
+
+      .project-city-links a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 148px;
+        aspect-ratio: 1;
+        border: 1px solid var(--ink);
+        border-radius: 50%;
+        font-size: 14px;
+        font-weight: 600;
+        transition: background 160ms ease, color 160ms ease, transform 160ms ease;
+      }
+
+      .project-city-links a:hover,
+      .project-city-links a:focus-visible {
         background: var(--ink);
+        color: var(--milk);
+        transform: translateY(-4px);
       }
 
       @media (max-width: 760px) {
@@ -253,15 +284,20 @@
         }
 
         .topbar nav {
-          display: none;
+          grid-column: 1 / -1;
+          justify-content: space-between;
+          gap: 16px;
+          margin-top: 12px;
+          padding-top: 10px;
+          border-top: 1px solid var(--line);
         }
 
         .title {
-          top: 13%;
+          top: 18%;
           left: 13px;
           right: 13px;
           width: auto;
-          font-size: clamp(4rem, 22vw, 6.5rem);
+          font-size: clamp(2.1rem, 10.5vw, 4.8rem);
           line-height: 0.79;
         }
 
@@ -270,12 +306,13 @@
         }
 
         .photo-main {
-          top: 44%;
-          right: 7%;
+          top: 46%;
+          right: 4%;
           left: auto;
-          width: 72vw;
-          height: 310px;
+          width: 92vw;
+          height: 69vw;
           min-height: 0;
+          aspect-ratio: 4 / 3;
           transform:
             translate(
               0px,
@@ -298,13 +335,6 @@
           display: none;
         }
 
-        .city-index {
-          left: 16px;
-          bottom: 18px;
-          gap: 4px 16px;
-          font-size: 10px;
-        }
-
         .counter {
           right: 16px;
         }
@@ -312,6 +342,31 @@
         .scroll-hint {
           right: 16px;
           bottom: 18px;
+        }
+
+        .project-intro {
+          grid-template-columns: 1fr;
+          gap: 40px;
+          padding: 76px 16px;
+        }
+
+        .project-intro h2 {
+          max-width: none;
+          font-size: 18vw;
+        }
+
+        .project-intro-copy {
+          padding-top: 0;
+        }
+
+        .project-city-links {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 8px;
+        }
+
+        .project-city-links a {
+          width: 100%;
+          font-size: 11px;
         }
       }
 
@@ -332,44 +387,52 @@
     <main class="hero" id="hero">
       <header class="topbar">
         <a class="brand" href="#">Pâtisserie en mouvement</a>
-        <nav aria-label="Navigation principale">
-          <a href="#">Villes</a>
-          <a href="#">Boulangeries</a>
-          <a href="#">À propos</a>
+        <nav aria-label="Explorer les villes">
+          <a href="miami-simple-prototype.html">Miami</a>
+          <a href="naples-simple-prototype.html">Naples</a>
+          <a href="durham-simple-prototype.html">Durham</a>
         </nav>
-        <div class="project-type">Livre de cuisine numérique<br />et recherche culturelle</div>
+        <div class="project-type">Projet éditorial numérique<br />et recherche culturelle</div>
       </header>
 
       <h1 class="title">
-        <span>Une tradition</span>
-        <span>trois villes</span>
-        <span>en mouvement</span>
+        <span>Quand trois villes</span>
+        <span>réinventent</span>
+        <span>la pâtisserie</span>
+        <span>française</span>
       </h1>
 
       <figure class="photo-main">
         <img
-          src="https://res.cloudinary.com/the-infatuation/image/upload/v1759258425/images/Miami_Four_MarianaTrabanino_iPhoneContent_EDIT_01_gqqsqb.jpg"
-          alt="Croissant garni d'une meringue grillée"
+          src="images/hero-breads-pastries.jpg"
+          alt="Assortiment de pains, viennoiseries, tartes, macarons et biscuits"
         />
       </figure>
 
       <p class="edition">Traditions françaises, mémoires locales et interprétations personnelles.</p>
 
       <p class="question">
-        Que devient la pâtisserie française lorsqu'elle traverse l'Atlantique&nbsp;?
+        Que devient la pâtisserie française lorsqu’elle traverse l’Atlantique&nbsp;?
       </p>
-
-      <div class="city-index" aria-label="Villes étudiées">
-        <a href="miami-simple-prototype.html">Miami</a><span>culture et migration</span>
-        <a href="naples-simple-prototype.html">Naples</a><span>luxe et tradition</span>
-        <a href="durham-simple-prototype.html">Durham</a><span>artisanat et échange</span>
-      </div>
 
       <div class="counter">Prototype 01 / Hero</div>
       <div class="scroll-hint">Faire défiler</div>
     </main>
     </div>
-    <div class="after-stage" aria-hidden="true"></div>
+    <section class="project-intro" id="a-propos" aria-labelledby="project-intro-title">
+      <h2 id="project-intro-title">Notre projet</h2>
+      <div class="project-intro-copy">
+        <p class="intro-lead">Passionnées de pâtisserie et de boulangerie, nous avons voulu mettre à profit ce que ce cours nous a appris sur les pratiques et les systèmes alimentaires.</p>
+        <p>À Miami, Naples et Durham, nous observons ce que les boulangers conservent de la tradition française, ce qu’ils transforment et comment leurs créations expriment leur propre culture ainsi que celle de leur ville. Nous nous intéressons également à la manière dont ils adaptent leurs produits au palais américain, tout en conciliant créativité personnelle, attentes de leur clientèle et réalités commerciales.</p>
+        <p>Ce projet éditorial numérique réunit des portraits de boulangeries, des récits de dégustation, des entretiens, une comparaison entre les trois villes et une recette inspirée par chacune d’elles. Nous cherchons moins à imposer une réponse unique qu’à comprendre les différentes façons dont une tradition culinaire voyage, évolue et acquiert de nouvelles significations.</p>
+        <p>Choisissez une ville pour découvrir ce que nous avons trouvé.</p>
+        <nav class="project-city-links" aria-label="Explorer les villes">
+          <a href="miami-simple-prototype.html">Miami</a>
+          <a href="naples-simple-prototype.html">Naples</a>
+          <a href="durham-simple-prototype.html">Durham</a>
+        </nav>
+      </div>
+    </section>
 
     <script>
       const stage = document.querySelector("#scroll-stage");
