@@ -173,7 +173,7 @@ window.SITE_DATA = {
           adresse: "4823 Meadow Drive, suite 115, Durham",
           coords: [35.8983, -78.8945],
           coordsApprox: false,
-          note: null,
+          note: { valeur: 4.9, avis: 330, releve: "début décembre 2026" },
           resume: null,
           photo: null,
           produits: [
@@ -205,7 +205,7 @@ window.SITE_DATA = {
           adresse: "111 West Parrish Street, Durham",
           coords: [35.9957, -78.9007],
           coordsApprox: false,
-          note: null,
+          note: { valeur: 4.8, avis: 369, releve: "début décembre 2026" },
           resume: null,
           photo: null,
           produits: []

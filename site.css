@@ -346,6 +346,15 @@ blockquote small { display: block; margin-top: 7px; font-size: 15px; opacity: 0.
   letter-spacing: 0.16em; text-transform: uppercase; color: var(--violet-fonce);
 }
 
+/* La ligne de score du resultat reprend exactement le chapeau de la page
+   qui la precede, meme corps, meme graisse et meme couleur, au lieu du
+   traitement en capitales du compteur de questions. */
+.result-score {
+  max-width: 46ch; margin: 0 auto 16px;
+  font-size: clamp(1.05rem, 1.4vw, 1.25rem); font-weight: 400;
+  line-height: 1.45; letter-spacing: -0.02em; color: inherit;
+}
+
 .quiz-question {
   margin: 0 auto 36px; max-width: 18ch;
   font-size: clamp(2.1rem, 5.4vw, 3.6rem); font-weight: 700;
@@ -397,7 +406,7 @@ blockquote small { display: block; margin-top: 7px; font-size: 15px; opacity: 0.
 
 .quiz-result .result-media { width: min(320px, 100%); aspect-ratio: 4 / 5; overflow: hidden; border-radius: 22px; background: #d1d4df; }
 .quiz-result .result-media img { width: 100%; height: 100%; object-fit: cover; }
-.quiz-result .result-kicker { margin: 0; font-size: 15px; font-weight: 700; text-align: center; color: var(--violet-fonce); }
+.quiz-result .result-kicker { margin: 0; font-size: 15px; font-weight: 700; text-align: center; color: var(--violet); }
 .quiz-result h2 { margin: 6px 0 4px; font-size: clamp(2rem, 4.6vw, 3rem); font-weight: 700; letter-spacing: -0.045em; line-height: 1.05; }
 .quiz-result .result-city { margin: 0 0 14px; font-size: 15px; font-weight: 700; text-align: center; color: var(--violet); }
 .quiz-result p { font-size: 1.15rem; line-height: 1.55; max-width: 52ch; }

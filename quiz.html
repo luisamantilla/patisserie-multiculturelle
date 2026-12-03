@@ -176,11 +176,11 @@
 
         quiz.innerHTML =
           '<div class="quiz-reveal">' +
-          '<p class="quiz-progress">' + score + " critère" + (score > 1 ? "s" : "") + " sur " + QUESTIONS.length + " en commun</p>" +
+          '<p class="result-score">' + score + " critère" + (score > 1 ? "s" : "") + " sur " + QUESTIONS.length + " en commun</p>" +
           '<div class="quiz-result">' + media +
           '<div><p class="result-kicker">Vous êtes</p>' +
           "<h2>" + p.nom + "</h2>" +
-          '<p class="result-city">' + b.nom + " · " + m.entree.ville + "</p>" +
+          '<p class="result-city">' + b.nom + " à " + m.entree.ville + "</p>" +
           (p.prix ? "<p>" + p.prix + "</p>" : "") +
           '<p class="result-why">' + phrase + "</p>" +
           '<p><a class="btn btn-fort" href="' + b.page + '">Lire la visite de ' + b.nom + "</a> " +
