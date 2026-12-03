@@ -19,7 +19,7 @@ window.SITE_DATA = {
           adresse: "Downtown Miami",
           coords: [25.7745, -80.1952],
           coordsApprox: true,
-          note: null,
+          note: { valeur: 4.7, avis: 85, releve: "début décembre 2026" },
           resume: "Une boulangerie où les traditions française, cubaine et asiatique se rencontrent et se transforment mutuellement.",
           photo: "assets/flagler/storefront.jpg",
           produits: [
@@ -50,7 +50,7 @@ window.SITE_DATA = {
           adresse: "Biscayne Boulevard, Miami",
           coords: [25.812, -80.186],
           coordsApprox: true,
-          note: null,
+          note: { valeur: 4.2, avis: 667, releve: "début décembre 2026" },
           resume: "Une boulangerie familiale où la mémoire vénézuélienne rencontre la technique française et la culture contemporaine de Miami.",
           photo: "assets/caracas/interior-hero.jpg",
           produits: [
