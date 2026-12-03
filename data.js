@@ -187,13 +187,13 @@ window.SITE_DATA = {
             {
               id: "chausson-cerise-goyave",
               nom: "Chausson cerise et goyave",
-              photo: "images/larecette-cerise-goyave-gateau-automne.webp",
+              photo: "images/larecette-cerise-goyave.jpg",
               profil: { texture: "feuillete", moment: "apresmidi", gout: "aventureux", origine: "latine", format: "viennoiserie" }
             },
             {
               id: "gateau-automne",
               nom: "Gâteau d’automne",
-              photo: "images/larecette-cerise-goyave-gateau-automne.webp",
+              photo: "images/larecette-gateau-automne.jpg",
               profil: { texture: "moelleux", moment: "apresmidi", gout: "aventureux", origine: "americaine", format: "gateau" }
             }
           ]
