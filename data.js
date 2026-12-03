@@ -176,7 +176,27 @@ window.SITE_DATA = {
           note: null,
           resume: null,
           photo: null,
-          produits: []
+          produits: [
+            {
+              id: "labneh-zaatar",
+              nom: "Danish labneh et zaatar",
+              prix: "5 $",
+              photo: "images/larecette-labneh-zaatar.webp",
+              profil: { texture: "feuillete", moment: "matin", gout: "aventureux", origine: "moyenorient", format: "sale" }
+            },
+            {
+              id: "chausson-cerise-goyave",
+              nom: "Chausson cerise et goyave",
+              photo: "images/larecette-cerise-goyave-gateau-automne.webp",
+              profil: { texture: "feuillete", moment: "apresmidi", gout: "aventureux", origine: "latine", format: "viennoiserie" }
+            },
+            {
+              id: "gateau-automne",
+              nom: "Gâteau d’automne",
+              photo: "images/larecette-cerise-goyave-gateau-automne.webp",
+              profil: { texture: "moelleux", moment: "apresmidi", gout: "aventureux", origine: "americaine", format: "gateau" }
+            }
+          ]
         },
         {
           id: "loaf",

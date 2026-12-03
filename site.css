@@ -271,6 +271,11 @@ section { scroll-margin-top: 24px; }
 .bakery-hero .overview-facts li { padding: 7px 0; border-bottom: 1px solid var(--line-soft); }
 .bakery-hero .bakery-media { aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--r-lg); background: #d1d4df; }
 .bakery-hero .bakery-media img { width: 100%; height: 100%; object-fit: cover; }
+/* Photo de vitrine au format portrait. Le cadre epouse l'image au lieu
+   de la rogner, dans une largeur limitee, pour garder l'enseigne en haut
+   et l'etagere basse dans le champ. */
+.bakery-hero .bakery-media.portrait { aspect-ratio: auto; max-width: 420px; background: none; }
+.bakery-hero .bakery-media.portrait img { width: 100%; height: auto; display: block; }
 
 .story-section { max-width: var(--measure); margin-bottom: 34px; font-size: 1.15rem; line-height: 1.6; }
 .story-section h3 { margin: 0 0 10px; font-size: 1.25rem; font-weight: 600; letter-spacing: -0.03em; }
@@ -298,6 +303,9 @@ blockquote small { display: block; margin-top: 7px; font-size: 15px; opacity: 0.
 .menu-feature figure { margin: 0; }
 .menu-feature img { border-radius: var(--r); }
 .menu-feature figcaption { margin-top: 7px; font-size: 14px; opacity: 0.78; }
+/* Une seule carte a montrer. On la garde a la largeur d'une colonne pour
+   qu'elle ne prenne pas toute la page. */
+.menu-feature.une figure { max-width: 520px; }
 
 .photo-credit { margin: 7px 0 0; font-size: 13px; opacity: 0.7; }
 
