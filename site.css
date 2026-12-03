@@ -139,22 +139,6 @@ section { scroll-margin-top: 24px; }
   gap: 28px 40px;
 }
 
-/* ---------- Note de source ---------- */
-
-.source-note {
-  margin-top: 26px;
-  padding-top: 14px;
-  border-top: 1px solid var(--line-soft);
-  font-size: 15px;
-  line-height: 1.55;
-  opacity: 0.85;
-  max-width: var(--measure);
-}
-
-.source-note a { border-bottom: 1px solid currentColor; }
-.source-note ol { margin: 6px 0 0; padding-left: 18px; }
-.source-note li { margin-bottom: 4px; }
-
 /* ---------- Emplacements à compléter ---------- */
 
 .placeholder {

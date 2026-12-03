@@ -97,21 +97,21 @@ window.SITE_DATA = {
             {
               id: "kouign",
               nom: "Kouign-amann",
-              prix: "5,95 $",
+              prix: "$5.95",
               photo: "images/labaguette-patisseries-2.jpg",
               profil: { texture: "feuillete", moment: "matin", gout: "classique", origine: "france", format: "viennoiserie" }
             },
             {
               id: "quiche-poireaux",
               nom: "Quiche aux poireaux",
-              prix: "7,50 $",
+              prix: "$7.50",
               photo: "images/a-classer-9446.jpg",
               profil: { texture: "feuillete", moment: "midi", gout: "classique", origine: "france", format: "sale" }
             },
             {
               id: "quiche-epinards",
               nom: "Quiche aux épinards et à la feta",
-              prix: "7,50 $",
+              prix: "$7.50",
               photo: "images/labaguette-quiche-epinards-feta.jpg",
               profil: { texture: "feuillete", moment: "midi", gout: "classique", origine: "france", format: "sale" }
             },
@@ -137,21 +137,21 @@ window.SITE_DATA = {
             {
               id: "friand-goyave",
               nom: "Friand goyave et fromage frais",
-              prix: "4,50 $",
+              prix: "$4.50",
               photo: "images/normandie-goyave.jpg",
               profil: { texture: "feuillete", moment: "matin", gout: "aventureux", origine: "latine", format: "viennoiserie" }
             },
             {
               id: "chausson-mangue",
               nom: "Chausson mangue et chutney",
-              prix: "5,50 $",
+              prix: "$5.50",
               photo: "images/normandie-mangue.jpg",
               profil: { texture: "feuillete", moment: "midi", gout: "aventureux", origine: "latine", format: "sale" }
             },
             {
               id: "tarte-normande",
               nom: "Tarte normande pommes et cannelle",
-              prix: "4,50 $",
+              prix: "$4.50",
               photo: "images/normandie-tarte.jpg",
               profil: { texture: "moelleux", moment: "apresmidi", gout: "classique", origine: "france", format: "tarte" }
             }
@@ -174,13 +174,13 @@ window.SITE_DATA = {
           coords: [35.8983, -78.8945],
           coordsApprox: false,
           note: { valeur: 4.9, avis: 330, releve: "début décembre 2026" },
-          resume: null,
+          resume: "Une pâtisserie algérienne et française cachée derrière un centre commercial, où le zaatar et la fleur d'oranger passent par le feuilletage français.",
           photo: "images/larecette-vitrine.webp",
           produits: [
             {
               id: "labneh-zaatar",
               nom: "Danish labneh et zaatar",
-              prix: "5 $",
+              prix: "$5",
               photo: "images/larecette-labneh-zaatar.webp",
               profil: { texture: "feuillete", moment: "matin", gout: "aventureux", origine: "moyenorient", format: "sale" }
             },
@@ -207,7 +207,7 @@ window.SITE_DATA = {
           coordsApprox: false,
           note: { valeur: 4.8, avis: 369, releve: "début décembre 2026" },
           resume: null,
-          photo: null,
+          photo: "images/loaf-devanture.webp",
           produits: []
         }
       ]
