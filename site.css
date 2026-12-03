@@ -113,6 +113,11 @@ section { scroll-margin-top: 24px; }
 .prose { max-width: var(--measure); }
 .prose p { margin: 0 0 16px; }
 
+/* Les conclusions se lisent d'un trait : pas de titres intermédiaires,
+   donc un peu plus d'air entre les paragraphes. */
+.reflection { margin-top: 8px; font-size: 1.03rem; }
+.reflection p { margin: 0 0 22px; }
+
 .columns {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
@@ -179,82 +184,6 @@ section { scroll-margin-top: 24px; }
 .stars span { position: absolute; inset: 0; overflow: hidden; color: var(--gold); white-space: nowrap; }
 .rating.is-missing .stars { opacity: 0.4; }
 .rating.is-missing .rating-value { color: var(--violet); font-style: italic; }
-
-/* ---------- Grille de critères ---------- */
-
-.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-
-table.grid {
-  width: 100%;
-  min-width: 760px;
-  border-collapse: separate;
-  border-spacing: 0;
-  border-radius: var(--r-lg);
-  overflow: hidden;
-  font-size: 13.5px;
-  line-height: 1.45;
-  background: var(--surface);
-}
-
-table.grid caption {
-  caption-side: top;
-  text-align: left;
-  padding-bottom: 14px;
-  font-size: 1.05rem;
-  font-weight: 500;
-  letter-spacing: -0.025em;
-}
-
-/* Pas de quadrillage : seulement de fines séparations de lignes. */
-table.grid th,
-table.grid td {
-  padding: 17px 20px;
-  border: none;
-  border-bottom: 1px solid rgba(22, 26, 66, 0.08);
-  text-align: left;
-  vertical-align: top;
-}
-
-table.grid thead th {
-  background: var(--tint-strong);
-  font-weight: 600;
-  font-size: 12.5px;
-  letter-spacing: 0.01em;
-  border-bottom: none;
-}
-
-table.grid tbody th { font-weight: 600; background: var(--surface-soft); }
-table.grid tbody tr:nth-child(even) td { background: var(--surface-soft); }
-table.grid tbody tr:last-child th,
-table.grid tbody tr:last-child td { border-bottom: none; }
-
-/* ---------- Statistiques ---------- */
-
-.stat-row {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 14px;
-  margin: 0 0 26px;
-  padding: 0;
-  list-style: none;
-}
-
-.stat {
-  padding: 20px 20px 18px;
-  border-radius: var(--r);
-  background: var(--surface);
-}
-
-.stat b {
-  display: block;
-  font-size: clamp(1.6rem, 3vw, 2.3rem);
-  font-weight: 500;
-  letter-spacing: -0.05em;
-  line-height: 1;
-}
-
-.stat span { display: block; margin-top: 6px; font-size: 12px; line-height: 1.35; }
-.stat .placeholder-inline { margin-top: 4px; }
 
 /* ---------- Carte ---------- */
 
@@ -393,10 +322,6 @@ table.grid tbody tr:last-child td { border-bottom: none; }
 .btn:hover, .btn:focus-visible { background: var(--ink); color: var(--milk); }
 
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-
-/* ---------- Pied de page ---------- */
-
-.site-foot { margin-top: 70px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 12px; opacity: 0.8; display: flex; flex-wrap: wrap; gap: 8px 26px; }
 
 /* ---------- Petits écrans ---------- */
 
