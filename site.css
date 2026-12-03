@@ -307,6 +307,12 @@ blockquote small { display: block; margin-top: 7px; font-size: 15px; opacity: 0.
 /* La carte remplit toute la largeur de sa case, meme lorsque le fichier est
    plus petit, pour ne jamais laisser de bande vide a cote d'elle. */
 .menu-feature img { width: 100%; display: block; border-radius: var(--r); }
+
+/* Une carte presentee seule occuperait toute la bande et dominerait la page.
+   On limite sa case et on la centre. L'image remplit toujours cette case,
+   aucune bande vide n'apparait et le texte imprime reste lisible. */
+.menu-feature.carte-seule { justify-items: center; }
+.menu-feature.carte-seule figure { max-width: 780px; }
 .menu-feature figcaption { margin-top: 7px; font-size: 14px; opacity: 0.78; }
 
 .photo-credit { margin: 7px 0 0; font-size: 13px; opacity: 0.7; }

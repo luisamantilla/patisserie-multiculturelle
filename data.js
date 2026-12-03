@@ -175,7 +175,7 @@ window.SITE_DATA = {
           coordsApprox: false,
           note: { valeur: 4.9, avis: 330, releve: "début décembre 2026" },
           resume: null,
-          photo: null,
+          photo: "images/larecette-vitrine.webp",
           produits: [
             {
               id: "labneh-zaatar",
