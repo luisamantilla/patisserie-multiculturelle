@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Naples — Pâtisserie en mouvement</title>
+    <link rel="stylesheet" href="site.css" />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <a class="brand" href="index.html">Pâtisserie en mouvement</a>
+        <nav class="site-nav" aria-label="Navigation principale">
+          <a href="index.html">Accueil</a>
+          <a href="miami.html">Miami</a>
+          <a href="naples.html" aria-current="page">Naples</a>
+          <a href="durham.html">Durham</a>
+          <a href="apropos.html">À propos</a>
+          <a href="conclusions.html">Nos conclusions</a>
+          <a href="quiz.html">Quiz</a>
+        </nav>
+      </header>
+      <div class="page-head">
+        <p class="kicker">Ville 02 / 03 — luxe et tradition</p>
+        <h1>Naples</h1>
+      </div>
+
+      <section class="band" id="presentation" style="border-top:none;padding-top:0;">
+        <div class="columns">
+          <div class="prose">
+          <p>À Naples, en Floride, la pâtisserie française ne s’adresse presque pas à des Français. Selon Sandie, copropriétaire du Café Normandie, environ mille Français vivent dans la ville, contre une dizaine de milliers à Miami. La clientèle est donc très majoritairement américaine, et souvent saisonnière.</p>
+          <p>Cette situation déplace la question. Il ne s’agit plus de savoir si un produit satisfait une communauté d’origine, mais comment une tradition se maintient commercialement devant un public pour qui elle est un objet de voyage plutôt qu’un héritage. Les deux adresses que nous avons visitées — Bistro La Baguette et Café Normandie — y répondent différemment, tout en partageant le même rituel&nbsp;: un marché le samedi matin, devant le restaurant.</p>
+          </div>
+          <div>
+            <div class="placeholder tall">photo de Naples (vue de la ville ou du marché du samedi)</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" id="hypothese">
+        <p class="kicker">Notre hypothèse</p>
+        <h2>Ce que nous nous attendions à trouver</h2>
+        <div class="prose">
+          <p>Nous faisions l’hypothèse que Naples serait la ville la plus conservatrice des trois&nbsp;: une clientèle aisée, âgée et saisonnière, venue chercher une idée reconnaissable de la France, devait selon nous décourager les écarts.</p>
+          <p>Cette hypothèse n’est qu’à moitié vérifiée. Le vocabulaire reste effectivement français sur les étiquettes, et plusieurs avis en ligne évaluent explicitement les produits par comparaison avec la France. Mais les deux maisons adaptent leurs recettes&nbsp;: les pâtisseries aux fruits et le fromage frais y sont plus sucrés qu’en France, et le Café Normandie a créé une pâtisserie à la goyave et au fromage frais en réponse à la présence latino-américaine de la ville.</p>
+          <p>Autrement dit, la façade est traditionnelle et le réglage est local. C’est précisément ce décalage qui nous a paru le plus instructif.</p>
+        </div>
+      </section>
+
+      <section class="band" id="chiffres">
+        <p class="kicker">Présence française</p>
+        <h2>Quelques repères</h2>
+        <ul class="stat-row">
+          <li class="stat"><b>≈ 1 000</b><span>Français à Naples, estimation de Sandie (Café Normandie), entretien au marché du samedi.</span></li>
+          <li class="stat"><b>2</b><span>boulangeries visitées, toutes deux sur le Tamiami Trail.</span></li>
+          <li class="stat"><b>6</b><span>produits achetés et analysés.</span></li>
+          <li class="stat"><b>699</b><span>avis Google cumulés sur les deux adresses, relevés fin novembre 2026.</span></li>
+        </ul>
+        <div class="prose">
+          <p>Sandie ajoute que, selon elle, les meilleures villes des États-Unis pour la pâtisserie française sont San Francisco et Los Angeles. Naples n’appartient donc pas, dans son propre classement, aux places fortes du métier&nbsp;: il s’agit d’un marché où il faut s’adapter pour durer.</p>
+        </div>
+      </section>
+
+      <section class="band" id="carte">
+        <p class="kicker">Où nous sommes allées</p>
+        <h2>La carte des visites</h2>
+        <p class="band-intro">Les deux adresses se trouvent sur le Tamiami Trail, de part et d’autre du centre de Naples.</p>
+        <div class="map-frame"><div id="map" role="application" aria-label="Carte des boulangeries visitées à Naples"></div></div>
+        <p class="map-note" id="map-note"></p>
+      </section>
+
+      <section class="band" id="boulangeries">
+        <p class="kicker">Les visites</p>
+        <h2>Choisir une boulangerie</h2>
+        <p class="band-intro">Chaque visite fait l’objet d’une page distincte&nbsp;: première impression, portrait des propriétaires, quartier, produits achetés et analyse culturelle.</p>
+        <div class="bakery-choice" id="bakery-choice"></div>
+      </section>
+      <footer class="site-foot">
+        <span>French 308 — Duke University</span>
+        <span>Megan Kolenski et Luisa Mantilla</span>
+        <span>Projet éditorial numérique, 2026</span>
+      </footer>
+    </div>
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script src="data.js"></script>
+    <script src="site.js"></script>
+    <script>
+      SITE.initCartes("naples");
+      SITE.initMap("naples");
+    </script>
+  </body>
+</html>

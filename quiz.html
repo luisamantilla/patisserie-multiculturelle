@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Quiz — Pâtisserie en mouvement</title>
+    <link rel="stylesheet" href="site.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <a class="brand" href="index.html">Pâtisserie en mouvement</a>
+        <nav class="site-nav" aria-label="Navigation principale">
+          <a href="index.html">Accueil</a>
+          <a href="miami.html">Miami</a>
+          <a href="naples.html">Naples</a>
+          <a href="durham.html">Durham</a>
+          <a href="apropos.html">À propos</a>
+          <a href="conclusions.html">Nos conclusions</a>
+          <a href="quiz.html" aria-current="page">Quiz</a>
+        </nav>
+      </header>
+      <div class="page-head">
+        <p class="kicker">Jeu</p>
+        <h1>Quelle pâtisserie êtes-vous&nbsp;?</h1>
+        <p class="lede">Cinq questions, puis une adresse et un produit à aller chercher. Les résultats proviennent uniquement des produits que nous avons réellement documentés à Miami et à Naples.</p>
+      </div>
+
+      <section class="band" style="border-top:none;padding-top:0;">
+        <div class="quiz" id="quiz" aria-live="polite"></div>
+      </section>
+      <footer class="site-foot">
+        <span>French 308 — Duke University</span>
+        <span>Megan Kolenski et Luisa Mantilla</span>
+        <span>Projet éditorial numérique, 2026</span>
+      </footer>
+    </div>
+    <script src="data.js"></script>
+    <script>
+      var QUESTIONS = [
+        {
+          cle: "texture",
+          titre: "Vous mordez dedans. Qu'est-ce qui vous rend heureux&nbsp;?",
+          options: [
+            { v: "feuillete", t: "Ça croque et ça s'effrite", d: "Du feuilletage, du beurre, des miettes partout sur la table." },
+            { v: "moelleux", t: "Ça cède doucement", d: "Une mie tendre, dense, qui tient dans la main." }
+          ]
+        },
+        {
+          cle: "moment",
+          titre: "À quel moment passez-vous la porte&nbsp;?",
+          options: [
+            { v: "matin", t: "Tôt, avant le travail", d: "La vitrine vient d'être remplie et vous repartez en marchant." },
+            { v: "midi", t: "À midi, pour un vrai repas", d: "Vous vous asseyez, il vous faut quelque chose de consistant." },
+            { v: "apresmidi", t: "L'après-midi, sans horaire", d: "Un café, une table, le temps de regarder la rue." }
+          ]
+        },
+        {
+          cle: "gout",
+          titre: "Devant une carte inconnue, vous faites quoi&nbsp;?",
+          options: [
+            { v: "classique", t: "Je prends le classique", d: "On juge une maison sur ce qu'elle fait depuis toujours." },
+            { v: "aventureux", t: "Je prends ce que je ne comprends pas", d: "Le nom le plus étrange de la vitrine, de préférence." }
+          ]
+        },
+        {
+          cle: "origine",
+          titre: "Quelle cuisine voulez-vous sentir derrière la pâtisserie&nbsp;?",
+          options: [
+            { v: "france", t: "La France, franchement", d: "Bretagne, Normandie, Lorraine." },
+            { v: "latine", t: "L'Amérique latine", d: "Goyave, mangue, anis, pan dulce." },
+            { v: "asie", t: "L'Asie", d: "Pandan, matcha, mochi." },
+            { v: "americaine", t: "Le Sud des États-Unis", d: "Citrouille, cannelle, bread pudding." }
+          ]
+        },
+        {
+          cle: "format",
+          titre: "Dernière question&nbsp;: vous emportez quoi&nbsp;?",
+          options: [
+            { v: "viennoiserie", t: "Une viennoiserie", d: "Ça se mange debout, dans un sachet en papier." },
+            { v: "sale", t: "Quelque chose de salé", d: "Ça remplace le déjeuner." },
+            { v: "tarte", t: "Une part de tarte", d: "Avec une fourchette, assis." },
+            { v: "gateau", t: "Un gâteau", d: "Moelleux, sucré, un peu inattendu." },
+            { v: "pain", t: "Du pain", d: "Le produit le plus simple de la vitrine." }
+          ]
+        }
+      ];
+
+      var LIBELLES = {
+        feuillete: "le feuilletage", moelleux: "une texture moelleuse",
+        matin: "le matin", midi: "le midi", apresmidi: "l'après-midi",
+        classique: "les classiques", aventureux: "la surprise",
+        france: "la France", latine: "l'Amérique latine", asie: "l'Asie", americaine: "le Sud des États-Unis",
+        viennoiserie: "la viennoiserie", sale: "le salé", tarte: "la tarte", gateau: "le gâteau", pain: "le pain"
+      };
+
+      var quiz = document.querySelector("#quiz");
+      var reponses = {};
+      var etape = 0;
+
+      var CATALOGUE = (window.SITE_DATA ? window.SITE_DATA.villes : []).reduce(function (acc, ville) {
+        ville.boulangeries.forEach(function (b) {
+          (b.produits || []).forEach(function (p) {
+            if (p.profil) {
+              acc.push({ produit: p, boulangerie: b, ville: ville.nom });
+            }
+          });
+        });
+        return acc;
+      }, []);
+
+      function rendreQuestion() {
+        var q = QUESTIONS[etape];
+        var html = '<p class="quiz-progress">Question ' + (etape + 1) + " sur " + QUESTIONS.length + "</p>";
+        html += '<h2 class="quiz-question">' + q.titre + "</h2>";
+        html += '<div class="quiz-options">';
+        q.options.forEach(function (o) {
+          html += '<button class="quiz-option" type="button" data-cle="' + q.cle + '" data-valeur="' + o.v + '">' +
+            "<b>" + o.t + "</b><span>" + o.d + "</span></button>";
+        });
+        html += "</div>";
+        if (etape > 0) {
+          html += '<button class="btn" type="button" id="retour">← Question précédente</button>';
+        }
+        quiz.innerHTML = html;
+      }
+
+      function calculer() {
+        if (!CATALOGUE.length) {
+          quiz.innerHTML = '<p class="placeholder-inline">Les données des produits sont introuvables.</p>';
+          return;
+        }
+        var meilleurScore = -1;
+        var exaequo = [];
+        CATALOGUE.forEach(function (entree) {
+          var score = 0;
+          var communs = [];
+          Object.keys(reponses).forEach(function (cle) {
+            if (entree.produit.profil[cle] === reponses[cle]) {
+              score += 1;
+              communs.push(cle);
+            }
+          });
+          if (score > meilleurScore) {
+            meilleurScore = score;
+            exaequo = [{ entree: entree, communs: communs }];
+          } else if (score === meilleurScore) {
+            exaequo.push({ entree: entree, communs: communs });
+          }
+        });
+        // En cas d'égalité, on tire au sort : sinon certains produits
+        // ne pourraient jamais être proposés.
+        var meilleur = exaequo[Math.floor(Math.random() * exaequo.length)];
+        rendreResultat(meilleur, meilleurScore);
+      }
+
+      function rendreResultat(m, score) {
+        var p = m.entree.produit;
+        var b = m.entree.boulangerie;
+        var raisons = m.communs.map(function (c) { return LIBELLES[reponses[c]]; });
+        var phrase = raisons.length
+          ? "Vous avez choisi " + raisons.slice(0, -1).join(", ") + (raisons.length > 1 ? " et " : "") + raisons.slice(-1) + "."
+          : "Aucune de vos réponses ne correspondait exactement&nbsp;; voici la proposition la plus proche.";
+
+        var media = p.photo
+          ? '<div class="result-media"><img src="' + p.photo + '" alt="' + p.nom + '" /></div>'
+          : '<div class="result-media"><div class="placeholder tall">photo du produit</div></div>';
+
+        quiz.innerHTML =
+          '<p class="quiz-progress">Votre résultat · ' + score + " critère" + (score > 1 ? "s" : "") + " sur " + QUESTIONS.length + '</p>' +
+          '<div class="quiz-result">' + media +
+          "<div><h2>" + p.nom + "</h2>" +
+          '<p class="result-city">' + b.nom + " · " + m.entree.ville + "</p>" +
+          (p.prix ? "<p>" + p.prix + "</p>" : "") +
+          "<p>" + (b.resume || "") + "</p>" +
+          '<p class="result-why">' + phrase + "</p>" +
+          '<p><a class="btn" href="' + b.page + '">Lire la visite de ' + b.nom + "</a></p>" +
+          '<p><button class="btn" type="button" id="recommencer">Recommencer</button></p>' +
+          "</div></div>" +
+          '<p class="map-note" style="margin-top:22px;">Les propositions portent sur les ' + CATALOGUE.length +
+          ' produits documentés à Miami et à Naples. <span class="placeholder-inline">à étendre</span> Les produits de Durham seront ajoutés après le terrain.</p>';
+      }
+
+      quiz.addEventListener("click", function (e) {
+        var opt = e.target.closest(".quiz-option");
+        if (opt) {
+          reponses[opt.dataset.cle] = opt.dataset.valeur;
+          etape += 1;
+          if (etape >= QUESTIONS.length) { calculer(); } else { rendreQuestion(); }
+          return;
+        }
+        if (e.target.id === "retour") {
+          etape = Math.max(0, etape - 1);
+          delete reponses[QUESTIONS[etape].cle];
+          rendreQuestion();
+          return;
+        }
+        if (e.target.id === "recommencer") {
+          reponses = {};
+          etape = 0;
+          rendreQuestion();
+        }
+      });
+
+      rendreQuestion();
+    </script>
+  </body>
+</html>

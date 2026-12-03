@@ -3,389 +3,362 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Hero prototype — Pâtisserie en mouvement</title>
+    <title>Pâtisserie en mouvement</title>
+    <link rel="stylesheet" href="site.css" />
     <style>
-      :root {
-        --blue: #aeb8d1;
-        --ink: #161a42;
-        --violet: #6354a5;
-        --milk: #f2efe6;
-        --line: rgba(22, 26, 66, 0.42);
-      }
-
-      * {
-        box-sizing: border-box;
-      }
-
-      html,
-      body {
-        min-height: 100%;
-      }
-
-      body {
-        margin: 0;
-        background: var(--blue);
-        color: var(--ink);
-        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-      }
-
-      a {
-        color: inherit;
-        text-decoration: none;
-      }
-
-      .scroll-stage {
-        position: relative;
-        height: 190vh;
-      }
-
+      .scroll-stage { position: relative; height: 180vh; }
       .hero {
         --progress: 0;
-        position: sticky;
-        top: 0;
-        min-height: 100vh;
-        height: 100vh;
-        overflow: hidden;
-        padding: 20px 24px 24px;
-        isolation: isolate;
+        position: sticky; top: 0; min-height: 100vh; height: 100vh;
+        overflow: hidden; padding: 20px 24px 24px; isolation: isolate;
       }
-
-      .topbar {
-        position: relative;
-        z-index: 5;
-        display: grid;
-        grid-template-columns: 1fr auto 1fr;
-        align-items: start;
-        padding-bottom: 16px;
-        border-bottom: 1px solid var(--line);
-        font-size: 12px;
-        line-height: 1.25;
-      }
-
-      .brand {
-        max-width: 15ch;
-        font-weight: 700;
-        letter-spacing: -0.03em;
-      }
-
-      .topbar nav {
-        display: flex;
-        gap: 27px;
-      }
-
-      .project-type {
-        justify-self: end;
-        max-width: 18ch;
-        text-align: right;
-      }
-
-      .title {
-        position: absolute;
-        z-index: 2;
-        top: 15%;
-        left: 24px;
-        right: auto;
-        width: 60vw;
-        margin: 0;
-        font-size: clamp(4.8rem, 8.1vw, 8.4rem);
-        font-weight: 500;
-        line-height: 0.8;
-        letter-spacing: -0.085em;
-        text-transform: uppercase;
+      .hero .topbar { position: relative; z-index: 5; }
+      .hero .title {
+        position: absolute; z-index: 2; top: 17%; left: 24px; width: 82vw; margin: 0;
+        font-size: clamp(4.4rem, 6.6vw, 7.5rem); font-weight: 500; line-height: 0.8;
+        letter-spacing: -0.085em; text-transform: uppercase;
         transform: translateY(calc(var(--progress) * -24px));
         opacity: calc(1 - var(--progress) * 0.25);
-        transition: opacity 80ms linear;
         will-change: transform, opacity;
       }
-
-      .title span {
-        display: block;
-      }
-
-      .title span:nth-child(2) {
-        padding-left: 0;
-      }
-
-      .title span:nth-child(3) {
-        text-align: left;
-      }
-
+      .hero .title span { display: block; }
       .photo-main {
-        position: absolute;
-        z-index: 0;
-        top: 17%;
-        right: 3%;
-        left: auto;
-        width: 35vw;
-        max-width: 560px;
-        height: 66vh;
-        min-height: 500px;
-        overflow: hidden;
-        background: #d1d4df;
-        transform:
-          translate(
-            0px,
-            calc(var(--progress) * -30px)
-          )
-          rotate(calc(-1deg + var(--progress) * 1.4deg))
-          scale(calc(1 + var(--progress) * 0.07));
-        box-shadow: 0 22px 55px rgba(22, 26, 66, 0.18);
-        will-change: transform;
+        position: absolute; z-index: 0; top: 24%; right: 2%;
+        width: 49vw; max-width: 760px; height: min(36.75vw, 570px); aspect-ratio: 4 / 3;
+        overflow: hidden; background: #d1d4df;
+        transform: translateY(calc(var(--progress) * -30px)) rotate(calc(-1deg + var(--progress) * 1.4deg)) scale(calc(1 + var(--progress) * 0.07));
+        box-shadow: 0 22px 55px rgba(22, 26, 66, 0.18); will-change: transform;
       }
-
-      .photo-main img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        filter: saturate(0.92) contrast(1.03);
-      }
-
-      .photo-main img {
-        object-position: 48% center;
-      }
-
-      .city-index {
-        position: absolute;
-        z-index: 4;
-        left: 24px;
-        bottom: 24px;
-        display: grid;
-        grid-template-columns: auto auto;
-        gap: 6px 38px;
-        font-size: 12px;
-      }
-
-      .city-index strong {
-        font-weight: 600;
-      }
-
-      .city-index a {
-        width: fit-content;
-        border-bottom: 1px solid transparent;
-        font-weight: 600;
-      }
-
-      .city-index a:hover,
-      .city-index a:focus-visible {
-        border-bottom-color: currentColor;
-      }
-
-      .city-index span {
-        opacity: 0.68;
-      }
-
-      .question {
-        position: absolute;
-        z-index: 4;
-        top: 58%;
-        right: auto;
-        left: 24px;
-        width: min(29vw, 410px);
-        margin: 0;
-        font-size: clamp(1rem, 1.55vw, 1.4rem);
-        font-weight: 450;
-        line-height: 1.08;
-        letter-spacing: -0.04em;
+      .photo-main img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.92) contrast(1.03); }
+      .hero .question {
+        position: absolute; z-index: 4; top: 58%; left: 24px; width: min(32vw, 440px); margin: 0;
+        font-size: clamp(1rem, 1.55vw, 1.4rem); font-weight: 450; line-height: 1.12; letter-spacing: -0.04em;
         transform: translateY(calc((1 - var(--progress)) * 44px));
-        opacity: calc(0.2 + var(--progress) * 0.8);
-        color: var(--ink);
-        text-shadow: none;
-        will-change: transform, opacity;
+        opacity: calc(0.2 + var(--progress) * 0.8); will-change: transform, opacity;
       }
-
-      .edition {
-        display: none;
+      .city-index {
+        position: absolute; z-index: 4; left: 24px; bottom: 24px;
+        display: grid; grid-template-columns: auto auto; gap: 6px 38px; font-size: 12px;
       }
-
-      .edition::before {
-        content: "";
-        display: block;
-        width: 36px;
-        height: 3px;
-        margin-bottom: 12px;
-        background: var(--violet);
-      }
-
-      .counter {
-        position: absolute;
-        z-index: 4;
-        right: 24px;
-        top: 50%;
-        transform: translateY(-50%) rotate(90deg);
-        transform-origin: right top;
-        font-size: 11px;
-        letter-spacing: 0.04em;
-      }
-
+      .city-index a { width: fit-content; border-bottom: 1px solid transparent; font-weight: 600; }
+      .city-index a:hover, .city-index a:focus-visible { border-bottom-color: currentColor; }
+      .city-index span { opacity: 0.68; }
       .scroll-hint {
-        position: absolute;
-        z-index: 5;
-        right: 24px;
-        bottom: 24px;
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        font-size: 11px;
+        position: absolute; z-index: 5; right: 24px; bottom: 24px;
+        display: flex; align-items: center; gap: 10px; font-size: 11px;
         opacity: calc(0.68 - var(--progress) * 0.68);
       }
-
-      .scroll-hint::before {
-        content: "";
-        width: 48px;
-        height: 1px;
-        background: currentColor;
+      .scroll-hint::before { content: ""; width: 48px; height: 1px; background: currentColor; }
+      @media (max-width: 860px) {
+        .hero { min-height: 760px; padding: 16px; }
+        .hero .title { top: 14%; left: 16px; right: 16px; width: auto; font-size: clamp(3.4rem, 15vw, 5.4rem); }
+        .photo-main { top: 46%; right: 6%; width: 74vw; height: 290px; aspect-ratio: auto; }
+        .hero .question { top: auto; left: 16px; bottom: 112px; width: 60vw; font-size: 1rem; }
+        .city-index { left: 16px; bottom: 18px; gap: 4px 16px; font-size: 10px; }
+        .scroll-hint { right: 16px; bottom: 18px; }
       }
-
-      .after-stage {
-        height: 22vh;
-        min-height: 160px;
-        background: var(--ink);
-      }
-
-      @media (max-width: 760px) {
-        .hero {
-          min-height: 820px;
-          padding: 16px;
-        }
-
-        .topbar {
-          grid-template-columns: 1fr 1fr;
-        }
-
-        .topbar nav {
-          display: none;
-        }
-
-        .title {
-          top: 13%;
-          left: 13px;
-          right: 13px;
-          width: auto;
-          font-size: clamp(4rem, 22vw, 6.5rem);
-          line-height: 0.79;
-        }
-
-        .title span:nth-child(2) {
-          padding-left: 0;
-        }
-
-        .photo-main {
-          top: 44%;
-          right: 7%;
-          left: auto;
-          width: 72vw;
-          height: 310px;
-          min-height: 0;
-          transform:
-            translate(
-              0px,
-              calc(var(--progress) * -26px)
-            )
-            rotate(calc(-1.4deg + var(--progress) * 1deg))
-            scale(calc(1 + var(--progress) * 0.05));
-        }
-
-        .question {
-          top: auto;
-          right: auto;
-          left: 16px;
-          bottom: 118px;
-          width: 48vw;
-          font-size: 1rem;
-        }
-
-        .edition {
-          display: none;
-        }
-
-        .city-index {
-          left: 16px;
-          bottom: 18px;
-          gap: 4px 16px;
-          font-size: 10px;
-        }
-
-        .counter {
-          right: 16px;
-        }
-
-        .scroll-hint {
-          right: 16px;
-          bottom: 18px;
-        }
-      }
-
       @media (prefers-reduced-motion: reduce) {
-        .title,
-        .photo-main,
-        .question,
-        .edition,
-        .scroll-hint {
-          transform: none;
-          opacity: 1;
-        }
+        .hero .title, .photo-main, .hero .question, .scroll-hint { transform: none; opacity: 1; }
       }
     </style>
   </head>
   <body>
     <div class="scroll-stage" id="scroll-stage">
-    <main class="hero" id="hero">
-      <header class="topbar">
-        <a class="brand" href="#">Pâtisserie en mouvement</a>
-        <nav aria-label="Navigation principale">
-          <a href="miami-simple-prototype.html">Miami</a>
-          <a href="naples-simple-prototype.html">Naples</a>
-          <a href="durham-simple-prototype.html">Durham</a>
-        </nav>
-        <div class="project-type">Livre de cuisine numérique<br />et recherche culturelle</div>
-      </header>
+      <main class="hero" id="hero">
+        <header class="topbar">
+          <a class="brand" href="index.html">Pâtisserie en mouvement</a>
+          <nav class="site-nav" aria-label="Navigation principale">
+            <a href="index.html" aria-current="page">Accueil</a>
+            <a href="miami.html">Miami</a>
+            <a href="naples.html">Naples</a>
+            <a href="durham.html">Durham</a>
+            <a href="apropos.html">À propos</a>
+            <a href="conclusions.html">Nos conclusions</a>
+            <a href="quiz.html">Quiz</a>
+          </nav>
+        </header>
 
-      <h1 class="title">
-        <span>Une tradition</span>
-        <span>trois villes</span>
-        <span>en mouvement</span>
-      </h1>
+        <h1 class="title">
+          <span>La pâtisserie française</span>
+          <span>au prisme de</span>
+          <span>trois villes</span>
+        </h1>
 
-      <figure class="photo-main">
-        <img
-          src="https://res.cloudinary.com/the-infatuation/image/upload/v1759258425/images/Miami_Four_MarianaTrabanino_iPhoneContent_EDIT_01_gqqsqb.jpg"
-          alt="Croissant garni d'une meringue grillée"
-        />
-      </figure>
+        <figure class="photo-main">
+          <img src="images/hero-breads-pastries.jpg" alt="Assortiment de pains, viennoiseries, tartes, macarons et biscuits" />
+        </figure>
 
-      <p class="edition">Traditions françaises, mémoires locales et interprétations personnelles.</p>
+        <p class="question">
+          Comment les boulangers et les pâtisseries réinterprètent-ils la tradition française pour exprimer leur culture et s’adapter aux goûts de leur clientèle locale&nbsp;?
+        </p>
 
-      <p class="question">
-        Que devient la pâtisserie française lorsqu'elle traverse l'Atlantique&nbsp;?
-      </p>
+        <div class="city-index" aria-label="Villes étudiées">
+          <a href="miami.html">Miami</a><span>culture et migration</span>
+          <a href="naples.html">Naples</a><span>luxe et tradition</span>
+          <a href="durham.html">Durham</a><span>artisanat et échange</span>
+        </div>
 
-      <div class="city-index" aria-label="Villes étudiées">
-        <a href="miami-simple-prototype.html">Miami</a><span>culture et migration</span>
-        <a href="naples-simple-prototype.html">Naples</a><span>luxe et tradition</span>
-        <a href="durham-simple-prototype.html">Durham</a><span>artisanat et échange</span>
-      </div>
-
-      <div class="counter">Prototype 01 / Hero</div>
-      <div class="scroll-hint">Faire défiler</div>
-    </main>
+        <div class="scroll-hint">Faire défiler</div>
+      </main>
     </div>
-    <div class="after-stage" aria-hidden="true"></div>
+
+    <div class="shell">
+      <section class="band" id="histoire">
+        <p class="kicker">Mise en contexte</p>
+        <h2>Une tradition française déjà créolisée</h2>
+        <p class="band-intro lede">
+          Avant même d’arriver à Miami, à Naples ou à Durham, la pâtisserie française avait déjà changé en traversant le Sud des États-Unis. Son histoire régionale n’est pas celle d’une tradition conservée intacte, mais celle d’une tradition continuellement retravaillée par les populations qui s’en emparent.
+        </p>
+        <div class="columns prose">
+          <div>
+            <p>
+              La Louisiane coloniale constitue le principal point d’entrée. Les historiens de l’alimentation s’accordent sur le fait que le beignet y a été introduit par les colons français au cours du XVIII<sup>e</sup> siècle, même si l’attribution précise reste discutée&nbsp;: certains récits l’associent aux Acadiens expulsés du Canada, tandis que l’attribution fréquente aux religieuses ursulines n’est pas documentée<a href="#notes">¹</a>.
+            </p>
+            <p>
+              La <i>king cake</i> de La Nouvelle-Orléans offre un deuxième exemple, plus net encore. Elle descend de la galette des rois, traditionnellement composée de pâte feuilletée et de frangipane. En Louisiane, elle devient une brioche torsadée en couronne, décorée de sucre coloré et de confiseries<a href="#notes">²</a>. La forme, la texture et la fonction sociale changent&nbsp;; la filiation, elle, demeure lisible.
+            </p>
+          </div>
+          <div>
+            <p>
+              Fait notable pour notre enquête&nbsp;: le «&nbsp;pain français&nbsp;» de La Nouvelle-Orléans n’a pas été façonné uniquement par des Français. Les boulangers allemands et italiens y ont joué un rôle déterminant, au point que plusieurs des maisons les plus anciennes portent des noms allemands ou suisses. La boulangerie Leidenheimer, fondée en 1896 par un immigrant allemand, produit encore aujourd’hui le pain français qui sert de base au <i>po-boy</i><a href="#notes">³</a>.
+            </p>
+            <p>
+              Plus tard, le Vieux Carré a connu un retour de la pâtisserie française classique&nbsp;: Maurice Delechelle y a ouvert La Marquise puis Croissant d’Or, installé depuis plus de quarante ans rue des Ursulines<a href="#notes">⁴</a>.
+            </p>
+          </div>
+        </div>
+        <div class="prose" style="margin-top: 18px;">
+          <p>
+            Une dernière piste éclaire notre démarche&nbsp;: celle des parentés techniques. Dans un entretien accordé à <i>Garden &amp; Gun</i>, Aleksandra Crapanzano, autrice de <i>Gâteau</i>, rapproche le <i>pound cake</i> du Sud et le quatre-quarts français, et souligne une recherche commune d’acidité pour contrebalancer la richesse du beurre&nbsp;— obtenue par le babeurre ou la crème aigre dans le Sud, par la crème fraîche à Paris. Elle relève également, de part et d’autre, un attachement marqué à des ingrédients précis<a href="#notes">⁵</a>. L’article porte sur les gâteaux de ménage et ne retrace pas l’histoire des boulangeries françaises du Sud&nbsp;; il indique en revanche que les deux traditions se répondaient déjà avant de se rencontrer dans les vitrines que nous avons visitées.
+          </p>
+          <p>
+            C’est dans cette continuité que s’inscrit notre terrain. Les transformations que nous avons observées en 2026 à Miami, à Naples et à Durham ne sont pas des écarts par rapport à une tradition stable&nbsp;: elles prolongent un processus de créolisation déjà ancien.
+          </p>
+        </div>
+        <div class="source-note" id="notes">
+          <strong>Sources</strong>
+          <ol>
+            <li>Sur l’introduction du beignet en Louisiane et les attributions concurrentes&nbsp;: <a href="https://64parishes.org/entry/beignets" target="_blank" rel="noopener">64 Parishes, «&nbsp;Beignets&nbsp;»</a>.</li>
+            <li>Sur la filiation galette des rois / <i>king cake</i>&nbsp;: <a href="https://artsandculture.google.com/story/kQUxuuClwpJ7Jw" target="_blank" rel="noopener">Google Arts &amp; Culture, «&nbsp;The history and evolution of King Cakes&nbsp;»</a>.</li>
+            <li>Sur les boulangers allemands et italiens de La Nouvelle-Orléans et sur Leidenheimer&nbsp;: <a href="https://thelocalpalate.com/articles/a-brief-history-of-bread-in-new-orleans/" target="_blank" rel="noopener">The Local Palate, «&nbsp;A Brief History of Bread in New Orleans&nbsp;»</a>&nbsp;; <a href="https://www.americanheritage.com/true-and-delectable-history-creole-cooking" target="_blank" rel="noopener">American Heritage, «&nbsp;The True and Delectable History of Creole Cooking&nbsp;»</a>.</li>
+            <li>Sur Maurice Delechelle et Croissant d’Or&nbsp;: <a href="https://www.wwno.org/show/all-things-new-orleans/2017-05-18/croissants-from-dawn-til-dusk-a-bakers-story" target="_blank" rel="noopener">WWNO, «&nbsp;Croissants From Dawn Til Dusk&nbsp;»</a>.</li>
+            <li>Amanda Heckert, «&nbsp;A Kinship Between French and Southern Baking? Mai Oui!&nbsp;», <a href="https://gardenandgun.com/a-kinship-between-french-and-southern-baking-mai-oui" target="_blank" rel="noopener"><i>Garden &amp; Gun</i></a>, 6 octobre 2022 (entretien avec Aleksandra Crapanzano).</li>
+          </ol>
+          <p style="margin-top:8px;"><span class="placeholder-inline">à vérifier</span> Les sources 1 à 4 relèvent de la presse spécialisée et de ressources encyclopédiques en ligne. Si le cours exige des sources universitaires, ces dates (1718, 1896) mériteraient d’être confirmées dans une histoire de l’alimentation publiée.</p>
+        </div>
+      </section>
+
+      <section class="band" id="projet">
+        <p class="kicker">Notre projet</p>
+        <h2>Ce que nous avons cherché à comprendre</h2>
+        <div class="prose">
+          <p class="lede">Passionnées de pâtisserie et de boulangerie, nous avons voulu mettre à profit ce que ce cours nous a appris sur les pratiques et les systèmes alimentaires.</p>
+          <p>À Miami, Naples et Durham, nous observons ce que les boulangers conservent de la tradition française, ce qu’ils transforment et comment leurs créations expriment leur propre culture ainsi que celle de leur ville. Nous nous intéressons également à la manière dont ils adaptent leurs produits au palais américain, tout en conciliant créativité personnelle, attentes de leur clientèle et réalités commerciales.</p>
+          <p>Ce projet éditorial numérique réunit des portraits de boulangeries, des récits de dégustation, des entretiens, une comparaison entre les trois villes et une recette inspirée par chacune d’elles. Nous cherchons moins à imposer une réponse unique qu’à comprendre les différentes façons dont une tradition culinaire voyage, évolue et acquiert de nouvelles significations.</p>
+          <p>Ces trois villes ne forment pas un échantillon représentatif, et ce n’est pas leur fonction. Elles offrent trois rapports contrastés à la France&nbsp;: une métropole latino-américaine et caribéenne, une ville balnéaire aisée au public saisonnier, et une ville universitaire du Sud. Choisissez une ville pour découvrir ce que nous avons trouvé.</p>
+          <nav class="site-nav" aria-label="Explorer les villes" style="margin-top:20px;">
+            <a href="miami.html">Miami</a>
+            <a href="naples.html">Naples</a>
+            <a href="durham.html">Durham</a>
+          </nav>
+        </div>
+      </section>
+
+      <section class="band" id="criteres">
+        <p class="kicker">Méthode</p>
+        <h2>La grille que nous avons appliquée</h2>
+        <p class="band-intro">
+          Pour comparer des lieux très différents, nous avons appliqué la même grille partout&nbsp;: d’abord au lieu lui-même, puis à chaque produit acheté. Les deux tableaux ci-dessous rassemblent ces lectures. Ils se lisent aussi comme un sommaire de l’enquête.
+        </p>
+
+        <div class="table-wrap">
+          <table class="grid">
+            <caption>Tableau 1 — Analyse culturelle par lieu</caption>
+            <thead>
+              <tr>
+                <th scope="col">Lieu</th>
+                <th scope="col">Ville</th>
+                <th scope="col">Point de départ français</th>
+                <th scope="col">Culture convoquée</th>
+                <th scope="col">Public visé</th>
+                <th scope="col">Ce que le lieu révèle de sa ville</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Flagler St. Bakery</th>
+                <td>Miami</td>
+                <td>Viennoiserie et pain de tradition</td>
+                <td>Cuba, Asie du Sud-Est, Japon, Caraïbes</td>
+                <td>Clientèle urbaine du centre-ville, réseaux sociaux</td>
+                <td>Une ville dont l’identité ne se réduit pas au latino-américain&nbsp;: les traditions y circulent et se transforment mutuellement.</td>
+              </tr>
+              <tr>
+                <th scope="row">Caracas Bakery</th>
+                <td>Miami</td>
+                <td>Pain au levain, viennoiserie, kouign-amann</td>
+                <td>Venezuela</td>
+                <td>Communauté vénézuélienne, puis public gastronomique élargi</td>
+                <td>La mémoire d’une diaspora peut devenir une institution reconnue sans se diluer.</td>
+              </tr>
+              <tr>
+                <th scope="row">Bistro La Baguette</th>
+                <td>Naples</td>
+                <td>Pâtisserie bretonne et lorraine, marché du samedi</td>
+                <td>France (Cannes), goûts américains</td>
+                <td>Habitués du marché, clientèle majoritairement américaine</td>
+                <td>Le français fonctionne comme un argument de vente&nbsp;; la résilience après l’ouragan fait partie du récit.</td>
+              </tr>
+              <tr>
+                <th scope="row">Café Normandie</th>
+                <td>Naples</td>
+                <td>Tarte normande, chausson, friand</td>
+                <td>Normandie, Amérique latine</td>
+                <td>Habitués connus par leur prénom</td>
+                <td>Dans une ville où les Français sont peu nombreux, l’adaptation au palais local est une condition de survie.</td>
+              </tr>
+              <tr>
+                <th scope="row">La Recette Pâtisserie</th>
+                <td>Durham</td>
+                <td colspan="4"><span class="placeholder-inline">à compléter après le terrain</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Loaf</th>
+                <td>Durham</td>
+                <td colspan="4"><span class="placeholder-inline">à compléter après le terrain</span></td>
+              </tr>
+              <tr>
+                <th scope="row">French Corner Bakery</th>
+                <td>Durham</td>
+                <td colspan="4"><span class="placeholder-inline">à compléter après le terrain</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-wrap" style="margin-top: 34px;">
+          <table class="grid">
+            <caption>Tableau 2 — Analyse par produit acheté</caption>
+            <thead>
+              <tr>
+                <th scope="col">Produit</th>
+                <th scope="col">Lieu</th>
+                <th scope="col">Base française</th>
+                <th scope="col">Ce qui change</th>
+                <th scope="col">Ce que cela révèle</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Pandan coconut bow tie</th>
+                <td>Flagler</td>
+                <td>Viennoiserie feuilletée</td>
+                <td>Crème infusée au pandan et à la noix de coco</td>
+                <td>Le dialogue ne se limite pas au couple France–Cuba&nbsp;: l’Asie du Sud-Est entre dans la vitrine.</td>
+              </tr>
+              <tr>
+                <th scope="row">Pumpkin butter mochi</th>
+                <td>Flagler</td>
+                <td>Aucune&nbsp;: forme non française</td>
+                <td>Mochiko hawaïen et japonais, saveur d’automne américaine</td>
+                <td>Toutes les traditions n’ont pas besoin d’être converties en croissant pour coexister.</td>
+              </tr>
+              <tr>
+                <th scope="row">Medianoche croissant</th>
+                <td>Flagler</td>
+                <td>Croissant feuilleté</td>
+                <td>Garniture du sandwich medianoche cubain</td>
+                <td>Une référence profondément locale prend une forme contemporaine sans perdre son origine.</td>
+              </tr>
+              <tr>
+                <th scope="row">Palmerita / Kouign-amann</th>
+                <td>Caracas</td>
+                <td>Kouign-amann breton</td>
+                <td>Double nom hispanophone et breton</td>
+                <td>Le nom fonctionne comme une traduction&nbsp;: deux portes d’entrée culturelles pour un seul produit.</td>
+              </tr>
+              <tr>
+                <th scope="row">Pan dulce</th>
+                <td>Caracas</td>
+                <td>Aucune&nbsp;: pain sucré vénézuélien</td>
+                <td>Vanille et graines d’anis</td>
+                <td>Le quotidien vénézuélien tient sa place à côté de la technique française.</td>
+              </tr>
+              <tr>
+                <th scope="row">Danish à la goyave et au fromage</th>
+                <td>Caracas</td>
+                <td>Viennoiserie fourrée</td>
+                <td>Goyave et fromage frais</td>
+                <td>Le couple goyave-fromage circule dans tout le Sud latino&nbsp;; il sert de porte d’entrée.</td>
+              </tr>
+              <tr>
+                <th scope="row">Kouign-amann</th>
+                <td>La Baguette</td>
+                <td>Kouign-amann breton</td>
+                <td>Sucre perlé sur le dessus</td>
+                <td>Le vocabulaire français est conservé sur les étiquettes parce qu’il aide à vendre.</td>
+              </tr>
+              <tr>
+                <th scope="row">Quiches poireaux et épinards</th>
+                <td>La Baguette</td>
+                <td>Quiche lorraine</td>
+                <td>Format réduit, pâte feuilletée, garniture généreuse</td>
+                <td>L’attente américaine d’une garniture abondante modifie la recette.</td>
+              </tr>
+              <tr>
+                <th scope="row">Pudding de brioche à la pêche</th>
+                <td>La Baguette</td>
+                <td>Brioche</td>
+                <td>Devient un <i>bread pudding</i> à dessus croustillant</td>
+                <td>La forme d’arrivée est anglo-américaine&nbsp;: l’ingrédient français sert de base, pas de modèle.</td>
+              </tr>
+              <tr>
+                <th scope="row">Friand goyave et fromage frais</th>
+                <td>Normandie</td>
+                <td>Friand feuilleté</td>
+                <td>Goyave et fromage frais</td>
+                <td>Même couple de saveurs qu’à Miami, dans une ville au public tout autre.</td>
+              </tr>
+              <tr>
+                <th scope="row">Chausson mangue et chutney</th>
+                <td>Normandie</td>
+                <td>Chausson aux pommes</td>
+                <td>Mangue et chutney</td>
+                <td>Le chausson devient un support&nbsp;: la garniture signale l’ailleurs.</td>
+              </tr>
+              <tr>
+                <th scope="row">Tarte normande pommes et cannelle</th>
+                <td>Normandie</td>
+                <td>Tarte normande</td>
+                <td>Cannelle, très présente dans la pâtisserie américaine</td>
+                <td>Une seule épice suffit à rapprocher un classique régional du goût local.</td>
+              </tr>
+              <tr>
+                <th scope="row" colspan="2">Produits de Durham</th>
+                <td colspan="3"><span class="placeholder-inline">à compléter après le terrain</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer class="site-foot">
+        <span>French 308 — Duke University</span>
+        <span>Megan Kolenski et Luisa Mantilla</span>
+        <span>Projet éditorial numérique, 2026</span>
+      </footer>
+    </div>
 
     <script>
       const stage = document.querySelector("#scroll-stage");
       const hero = document.querySelector("#hero");
       const previewProgress = new URLSearchParams(window.location.search).get("p");
-
       function updateProgress() {
         const maxScroll = stage.offsetHeight - window.innerHeight;
         const naturalProgress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
-        const progress = previewProgress === null
-          ? naturalProgress
-          : Math.min(1, Math.max(0, Number(previewProgress)));
-
+        const progress = previewProgress === null ? naturalProgress : Math.min(1, Math.max(0, Number(previewProgress)));
         hero.style.setProperty("--progress", progress.toFixed(3));
       }
-
       updateProgress();
       window.addEventListener("scroll", updateProgress, { passive: true });
       window.addEventListener("resize", updateProgress);
