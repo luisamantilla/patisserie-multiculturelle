@@ -60,16 +60,6 @@
       map.fitBounds(avecCoords.map(function (b) { return b.coords; }), { padding: [50, 50] });
     }
 
-    var note = document.querySelector("#map-note");
-    if (note) {
-      if (!avecCoords.length) {
-        note.innerHTML = '<span class="placeholder-inline">adresses à relever</span> Aucun point n\'est encore placé pour cette ville, la carte montre le centre-ville.';
-      } else if (avecCoords.some(function (b) { return b.coordsApprox; })) {
-        note.innerHTML = '<span class="placeholder-inline">à vérifier</span> Les points sont positionnés à partir des adresses relevées et restent approximatifs. Faire défiler la carte avec deux doigts, le zoom à la molette est désactivé.';
-      } else {
-        note.innerHTML = "Faire défiler la carte avec deux doigts, le zoom à la molette est désactivé.";
-      }
-    }
   }
 
   window.SITE = { etoiles: etoiles, initCartes: initCartes, initMap: initMap };

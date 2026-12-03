@@ -202,13 +202,39 @@ window.SITE_DATA = {
           id: "loaf",
           nom: "Loaf",
           page: "durham-loaf.html",
-          adresse: "111 West Parrish Street, Durham",
+          adresse: "111 W Parrish St, Durham, NC 27701",
           coords: [35.9957, -78.9007],
           coordsApprox: false,
           note: { valeur: 4.8, avis: 369, releve: "début décembre 2026" },
-          resume: null,
+          resume: "Une petite boulangerie du centre-ville, bâtie sur un four à bois, où la technique française est un savoir-faire ordinaire plutôt qu'une enseigne.",
           photo: "images/loaf-devanture.webp",
-          produits: []
+          produits: [
+            {
+              id: "loaf-pain-chocolat",
+              nom: "Pain au chocolat",
+              prix: "$4.50",
+              photo: "images/loaf-pain-chocolat.webp",
+              profil: { texture: "feuillete", moment: "matin", gout: "classique", origine: "france", format: "viennoiserie" }
+            },
+            {
+              id: "loaf-danish-courgette",
+              nom: "Danish à la courgette",
+              photo: "images/loaf-danish-courgette.webp",
+              profil: { texture: "feuillete", moment: "midi", gout: "aventureux", origine: "americaine", format: "sale" }
+            },
+            {
+              id: "loaf-pinwheel-pomme",
+              nom: "Pinwheel pomme et fromage",
+              photo: "images/loaf-pinwheel-pomme.webp",
+              profil: { texture: "feuillete", moment: "apresmidi", gout: "aventureux", origine: "americaine", format: "viennoiserie" }
+            },
+            {
+              id: "loaf-market-loaf",
+              nom: "Market Loaf",
+              photo: "images/loaf-pain.jpg",
+              profil: { texture: "moelleux", moment: "matin", gout: "classique", origine: "france", format: "pain" }
+            }
+          ]
         }
       ]
     }
