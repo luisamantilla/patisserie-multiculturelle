@@ -16,13 +16,11 @@
         overflow: hidden; padding: 20px 24px 24px; isolation: isolate;
       }
 
-      .hero .topbar { position: relative; z-index: 5; }
-
       /* Titre et question forment une seule colonne, decalee vers la droite
          pour se rapprocher de la photo sans jamais la toucher. */
       .hero-text {
         position: absolute; z-index: 2; top: 15%; left: 4.5vw;
-        width: calc(37.7vw - 32px);
+        width: calc(33.5vw - 18px); text-align: left;
         transform: translateY(calc(var(--progress) * -24px));
         opacity: calc(1 - var(--progress) * 0.25);
         will-change: transform, opacity;
@@ -30,15 +28,15 @@
 
       .hero .title {
         margin: 0;
-        font-size: clamp(2.4rem, 5.4vw, 6rem); font-weight: 500; line-height: 0.82;
+        font-size: clamp(2.4rem, 5.05vw, 5.6rem); font-weight: 500; line-height: 0.82;
         letter-spacing: -0.08em; text-transform: uppercase;
       }
 
       .hero .title span { display: block; }
 
       .photo-main {
-        position: absolute; z-index: 0; top: 17%; right: 1.8%;
-        width: 56vw; max-width: 840px; aspect-ratio: 4 / 3; margin: 0;
+        position: absolute; z-index: 0; top: 17%; left: 38vw; right: auto;
+        width: min(59vw, 960px); aspect-ratio: 4 / 3; margin: 0;
         overflow: hidden; background: #d1d4df;
         transform:
           translateY(calc(var(--progress) * -30px))
@@ -70,6 +68,11 @@
 
       #projet > h2 { font-size: clamp(1.8rem, 3.2vw, 2.7rem); margin-bottom: 14px; }
 
+      /* Le texte reprend la marge gauche du titre du heros : une seule
+         composition, alignee a gauche, au plus pres de la photo. */
+      .shell { max-width: none; padding-left: 4.5vw; padding-right: 4.5vw; }
+      #projet, #projet > h2, #projet .prose { margin-left: 0; text-align: left; }
+
       /* Sous 860px la navigation passe sur deux lignes : le héros en position
          absolue chevauchait le titre. On repasse donc en flux normal. */
       @media (max-width: 860px) {
@@ -99,20 +102,20 @@
     </style>
   </head>
   <body>
+    <header class="topbar">
+      <a class="brand" href="index.html">Pâtisserie en mouvement</a>
+      <nav class="site-nav" aria-label="Navigation principale">
+        <a href="index.html" aria-current="page">Accueil</a>
+        <a href="miami.html">Miami</a>
+        <a href="naples.html">Naples</a>
+        <a href="durham.html">Durham</a>
+        <a href="apropos.html">À propos</a>
+        <a href="conclusions.html">Nos conclusions</a>
+        <a href="quiz.html">Petit jeu</a>
+      </nav>
+    </header>
     <div class="scroll-stage" id="scroll-stage">
       <main class="hero" id="hero">
-        <header class="topbar">
-          <a class="brand" href="index.html">Pâtisserie en mouvement</a>
-          <nav class="site-nav" aria-label="Navigation principale">
-            <a href="index.html" aria-current="page">Accueil</a>
-            <a href="miami.html">Miami</a>
-            <a href="naples.html">Naples</a>
-            <a href="durham.html">Durham</a>
-            <a href="apropos.html">À propos</a>
-            <a href="conclusions.html">Nos conclusions</a>
-            <a href="quiz.html">Petit jeu</a>
-          </nav>
-        </header>
 
         <div class="hero-text">
           <h1 class="title">
@@ -123,7 +126,7 @@
           </h1>
 
           <p class="question">
-            Comment les boulangers et les pâtisseries réinterprètent-ils la tradition française pour exprimer leur culture et s’adapter aux goûts de leur clientèle locale&nbsp;?
+            Comment les boulangers et les pâtisseries réinterprètent-ils la tradition française pour exprimer leur culture et s’adapter aux goûts de leur clientèle locale?
           </p>
         </div>
 
@@ -136,7 +139,7 @@
       </main>
     </div>
 
-    <div class="shell centre">
+    <div class="shell">
       <section class="band" id="projet">
         <h2>Ce que nous avons cherché à comprendre</h2>
         <div class="prose">

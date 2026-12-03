@@ -15,22 +15,22 @@
     </style>
   </head>
   <body>
+    <header class="topbar">
+      <a class="brand" href="index.html">Pâtisserie en mouvement</a>
+      <nav class="site-nav" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="miami.html">Miami</a>
+        <a href="naples.html">Naples</a>
+        <a href="durham.html">Durham</a>
+        <a href="apropos.html">À propos</a>
+        <a href="conclusions.html">Nos conclusions</a>
+        <a href="quiz.html" aria-current="page">Petit jeu</a>
+      </nav>
+    </header>
     <div class="shell centre">
-      <header class="topbar">
-        <a class="brand" href="index.html">Pâtisserie en mouvement</a>
-        <nav class="site-nav" aria-label="Navigation principale">
-          <a href="index.html">Accueil</a>
-          <a href="miami.html">Miami</a>
-          <a href="naples.html">Naples</a>
-          <a href="durham.html">Durham</a>
-          <a href="apropos.html">À propos</a>
-          <a href="conclusions.html">Nos conclusions</a>
-          <a href="quiz.html" aria-current="page">Petit jeu</a>
-        </nav>
-      </header>
       <div class="page-head quiz-head">
-        <h1>Quelle pâtisserie êtes-vous&nbsp;?</h1>
-        <p class="lede">Faites le test de personnalité et découvrez quelle pâtisserie est faite pour vous&nbsp;! Répondez aux cinq questions ci-dessous pour le savoir&nbsp;!</p>
+        <h1>Quelle pâtisserie êtes-vous?</h1>
+        <p class="lede">Faites le test de personnalité et découvrez quelle pâtisserie est faite pour vous! Répondez aux cinq questions ci-dessous pour le savoir!</p>
       </div>
 
       <section class="band quiz-band" style="border-top:none;padding-top:0;">
@@ -42,58 +42,58 @@
       var QUESTIONS = [
         {
           cle: "texture",
-          titre: "Vous mordez dedans. Qu'est-ce qui vous rend heureux&nbsp;?",
+          titre: "Quelle texture préférez-vous?",
           options: [
-            { v: "feuillete", t: "Ça croque et ça s'effrite", d: "Du feuilletage, du beurre, des miettes partout sur la table." },
-            { v: "moelleux", t: "Ça cède doucement", d: "Une mie tendre, dense, qui tient dans la main." }
+            { v: "feuillete", t: "Croustillante" },
+            { v: "moelleux", t: "Moelleuse" }
           ]
         },
         {
           cle: "moment",
-          titre: "À quel moment passez-vous la porte&nbsp;?",
+          titre: "Quand allez-vous à la boulangerie?",
           options: [
-            { v: "matin", t: "Tôt, avant le travail", d: "La vitrine vient d'être remplie et vous repartez en marchant." },
-            { v: "midi", t: "À midi, pour un vrai repas", d: "Vous vous asseyez, il vous faut quelque chose de consistant." },
-            { v: "apresmidi", t: "L'après-midi, sans horaire", d: "Un café, une table, le temps de regarder la rue." }
+            { v: "matin", t: "Le matin" },
+            { v: "midi", t: "À midi" },
+            { v: "apresmidi", t: "L'après-midi" }
           ]
         },
         {
           cle: "gout",
-          titre: "Devant une carte inconnue, vous faites quoi&nbsp;?",
+          titre: "Vous choisissez quoi?",
           options: [
-            { v: "classique", t: "Je prends le classique", d: "On juge une maison sur ce qu'elle fait depuis toujours." },
-            { v: "aventureux", t: "Je prends ce que je ne comprends pas", d: "Le nom le plus étrange de la vitrine, de préférence." }
+            { v: "classique", t: "Un grand classique" },
+            { v: "aventureux", t: "Quelque chose de nouveau" }
           ]
         },
         {
           cle: "origine",
-          titre: "Quelle cuisine voulez-vous sentir derrière la pâtisserie&nbsp;?",
+          titre: "Quels parfums aimez-vous?",
           options: [
-            { v: "france", t: "La France, franchement", d: "Bretagne, Normandie, Lorraine." },
-            { v: "latine", t: "L'Amérique latine", d: "Goyave, mangue, anis, pan dulce." },
-            { v: "asie", t: "L'Asie", d: "Pandan, matcha, mochi." },
-            { v: "americaine", t: "Le Sud des États-Unis", d: "Citrouille, cannelle, bread pudding." }
+            { v: "france", t: "Le beurre et le chocolat" },
+            { v: "latine", t: "La mangue et la goyave" },
+            { v: "asie", t: "Le thé vert et le riz" },
+            { v: "americaine", t: "La cannelle et la citrouille" }
           ]
         },
         {
           cle: "format",
-          titre: "Dernière question. Vous emportez quoi&nbsp;?",
+          titre: "Vous emportez quoi?",
           options: [
-            { v: "viennoiserie", t: "Une viennoiserie", d: "Ça se mange debout, dans un sachet en papier." },
-            { v: "sale", t: "Quelque chose de salé", d: "Ça remplace le déjeuner." },
-            { v: "tarte", t: "Une part de tarte", d: "Avec une fourchette, assis." },
-            { v: "gateau", t: "Un gâteau", d: "Moelleux, sucré, un peu inattendu." },
-            { v: "pain", t: "Du pain", d: "Le produit le plus simple de la vitrine." }
+            { v: "viennoiserie", t: "Un croissant" },
+            { v: "sale", t: "Quelque chose de salé" },
+            { v: "tarte", t: "Une part de tarte" },
+            { v: "gateau", t: "Un gâteau" },
+            { v: "pain", t: "Du pain" }
           ]
         }
       ];
 
       var LIBELLES = {
-        feuillete: "le feuilletage", moelleux: "une texture moelleuse",
+        feuillete: "le croustillant", moelleux: "le moelleux",
         matin: "le matin", midi: "le midi", apresmidi: "l'après-midi",
-        classique: "les classiques", aventureux: "la surprise",
-        france: "la France", latine: "l'Amérique latine", asie: "l'Asie", americaine: "le Sud des États-Unis",
-        viennoiserie: "la viennoiserie", sale: "le salé", tarte: "la tarte", gateau: "le gâteau", pain: "le pain"
+        classique: "les classiques", aventureux: "la nouveauté",
+        france: "le beurre et le chocolat", latine: "la mangue et la goyave", asie: "le thé vert et le riz", americaine: "la cannelle et la citrouille",
+        viennoiserie: "le croissant", sale: "le salé", tarte: "la tarte", gateau: "le gâteau", pain: "le pain"
       };
 
       var quiz = document.querySelector("#quiz");
@@ -123,7 +123,7 @@
         html += '<div class="quiz-options">';
         q.options.forEach(function (o) {
           html += '<button class="quiz-option" type="button" data-cle="' + q.cle + '" data-valeur="' + o.v + '">' +
-            "<b>" + o.t + "</b><span>" + o.d + "</span></button>";
+            "<b>" + o.t + "</b></button>";
         });
         html += "</div>";
         if (etape > 0) {
@@ -167,7 +167,7 @@
         var raisons = m.communs.map(function (c) { return LIBELLES[reponses[c]]; });
         var phrase = raisons.length
           ? "Vous avez choisi " + raisons.slice(0, -1).join(", ") + (raisons.length > 1 ? " et " : "") + raisons.slice(-1) + "."
-          : "Aucune de vos réponses ne correspondait exactement&nbsp;; voici la proposition la plus proche.";
+          : "Aucune de vos réponses ne correspondait exactement, voici la proposition la plus proche.";
 
         var media = p.photo
           ? '<div class="result-media"><img src="' + p.photo + '" alt="' + p.nom + '" /></div>'
