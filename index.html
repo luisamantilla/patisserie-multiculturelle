@@ -49,13 +49,34 @@
         opacity: calc(0.68 - var(--progress) * 0.68);
       }
       .scroll-hint::before { content: ""; width: 48px; height: 1px; background: currentColor; }
+      /* Sous 860px la navigation passe sur deux lignes : le héros en
+         position absolue chevauchait le titre et la photo recouvrait la
+         question. On repasse donc en flux normal, sans parallaxe. */
       @media (max-width: 860px) {
-        .hero { min-height: 760px; padding: 16px; }
-        .hero .title { top: 14%; left: 16px; right: 16px; width: auto; font-size: clamp(3.4rem, 15vw, 5.4rem); }
-        .photo-main { top: 46%; right: 6%; width: 74vw; height: 290px; aspect-ratio: auto; }
-        .hero .question { top: auto; left: 16px; bottom: 112px; width: 60vw; font-size: 1rem; }
-        .city-index { left: 16px; bottom: 18px; gap: 4px 16px; font-size: 10px; }
-        .scroll-hint { right: 16px; bottom: 18px; }
+        .scroll-stage { height: auto; }
+        .hero {
+          position: static; height: auto; min-height: 0;
+          padding: 16px 16px 40px; overflow: visible;
+        }
+        .hero .title,
+        .photo-main,
+        .hero .question,
+        .city-index {
+          position: static; width: auto; max-width: none;
+          transform: none; opacity: 1;
+        }
+        .hero .title {
+          margin: 26px 0 0;
+          font-size: clamp(2.9rem, 13vw, 4.6rem);
+          letter-spacing: -0.06em; line-height: 0.88;
+        }
+        .photo-main {
+          margin: 26px 0 0; height: auto; aspect-ratio: 4 / 3;
+          box-shadow: 0 14px 34px rgba(22, 26, 66, 0.18);
+        }
+        .hero .question { margin: 24px 0 0; font-size: 1.05rem; line-height: 1.25; }
+        .city-index { margin: 26px 0 0; gap: 7px 20px; font-size: 12px; }
+        .scroll-hint { display: none; }
       }
       @media (prefers-reduced-motion: reduce) {
         .hero .title, .photo-main, .hero .question, .scroll-hint { transform: none; opacity: 1; }
