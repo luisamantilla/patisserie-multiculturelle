@@ -19,8 +19,8 @@
       .hero .topbar { position: relative; z-index: 5; }
 
       .hero .title {
-        position: absolute; z-index: 2; top: 18%; left: 24px; width: 61vw; margin: 0;
-        font-size: clamp(3.1rem, 5.6vw, 6.6rem); font-weight: 500; line-height: 0.82;
+        position: absolute; z-index: 2; top: 15%; left: 24px; width: calc(42.2vw - 56px); margin: 0;
+        font-size: clamp(2.6rem, 5.7vw, 6.4rem); font-weight: 500; line-height: 0.82;
         letter-spacing: -0.08em; text-transform: uppercase;
         transform: translateY(calc(var(--progress) * -24px));
         opacity: calc(1 - var(--progress) * 0.25);
@@ -30,8 +30,8 @@
       .hero .title span { display: block; }
 
       .photo-main {
-        position: absolute; z-index: 0; top: 22%; right: 3%;
-        width: 30vw; max-width: 420px; aspect-ratio: 4 / 3; margin: 0;
+        position: absolute; z-index: 0; top: 17%; right: 1.8%;
+        width: 56vw; max-width: 840px; aspect-ratio: 4 / 3; margin: 0;
         overflow: hidden; background: #d1d4df;
         transform:
           translateY(calc(var(--progress) * -30px))
@@ -63,6 +63,12 @@
       }
 
       .scroll-hint::before { content: ""; width: 48px; height: 1px; background: currentColor; }
+
+      #projet { max-width: 740px; margin: 0 auto; }
+      #projet > h2 { font-size: clamp(1.8rem, 3.2vw, 2.7rem); margin-bottom: 14px; }
+      #projet .prose { max-width: none; font-size: 1.15rem; line-height: 1.6; }
+      #projet .prose p { margin: 0 0 20px; }
+      #projet .prose .lede { font-size: 1.32rem; line-height: 1.45; }
 
       /* Sous 860px la navigation passe sur deux lignes : le héros en position
          absolue chevauchait le titre. On repasse donc en flux normal. */
@@ -110,7 +116,8 @@
         </header>
 
         <h1 class="title">
-          <span>La pâtisserie française</span>
+          <span>La pâtisserie</span>
+          <span>française</span>
           <span>au prisme de</span>
           <span>trois villes</span>
         </h1>
@@ -129,36 +136,13 @@
     </div>
 
     <div class="shell">
-      <section class="band" id="histoire">
-        <h2>Une tradition française déjà créolisée</h2>
-        <p class="band-intro lede">
-          Avant même d’arriver à Miami, à Naples ou à Durham, la pâtisserie française avait déjà changé en traversant le Sud des États-Unis.
-        </p>
-        <div class="prose">
-          <p>
-            En Louisiane, la galette des rois est devenue la <i>king cake</i>&nbsp;: une brioche torsadée en couronne et couverte de sucre coloré, dont la forme et la fonction sociale n’ont plus grand-chose à voir avec la pâte feuilletée et la frangipane dont elle descend<a href="#notes">¹</a>. Et le «&nbsp;pain français&nbsp;» de La Nouvelle-Orléans n’a pas été façonné que par des Français&nbsp;: les boulangers allemands et italiens y ont joué un rôle déterminant, au point que la maison qui fournit encore aujourd’hui le pain du <i>po-boy</i>, Leidenheimer, a été fondée en 1896 par un immigrant allemand<a href="#notes">²</a>.
-          </p>
-          <p>
-            Les transformations que nous avons observées en 2026 ne sont donc pas des écarts par rapport à une tradition stable&nbsp;: elles prolongent un processus de créolisation déjà ancien.
-          </p>
-        </div>
-        <div class="source-note" id="notes">
-          <strong>Sources</strong>
-          <ol>
-            <li>Sur la filiation galette des rois / <i>king cake</i>&nbsp;: <a href="https://artsandculture.google.com/story/kQUxuuClwpJ7Jw" target="_blank" rel="noopener">Google Arts &amp; Culture, «&nbsp;The history and evolution of King Cakes&nbsp;»</a>.</li>
-            <li>Sur les boulangers allemands et italiens de La Nouvelle-Orléans et sur Leidenheimer&nbsp;: <a href="https://thelocalpalate.com/articles/a-brief-history-of-bread-in-new-orleans/" target="_blank" rel="noopener">The Local Palate, «&nbsp;A Brief History of Bread in New Orleans&nbsp;»</a>.</li>
-          </ol>
-          <p style="margin-top:8px;"><span class="placeholder-inline">à vérifier</span> Si le cours exige des sources universitaires, ces deux références devront être remplacées.</p>
-        </div>
-      </section>
-
       <section class="band" id="projet">
         <h2>Ce que nous avons cherché à comprendre</h2>
         <div class="prose">
           <p class="lede">Passionnées de pâtisserie et de boulangerie, nous avons voulu mettre à profit ce que ce cours nous a appris sur les pratiques et les systèmes alimentaires.</p>
           <p>À Miami, Naples et Durham, nous observons ce que les boulangers conservent de la tradition française, ce qu’ils transforment et comment leurs créations expriment leur propre culture ainsi que celle de leur ville. Nous nous intéressons également à la manière dont ils adaptent leurs produits au palais américain, tout en conciliant créativité personnelle, attentes de leur clientèle et réalités commerciales.</p>
           <p>Ce projet éditorial numérique réunit des portraits de boulangeries, des récits de dégustation, des entretiens, une comparaison entre les trois villes et une recette inspirée par chacune d’elles. Nous cherchons moins à imposer une réponse unique qu’à comprendre les différentes façons dont une tradition culinaire voyage, évolue et acquiert de nouvelles significations.</p>
-          <p>Pour comparer des lieux très différents, nous avons appliqué la même grille partout&nbsp;: d’abord au lieu lui-même, puis à chaque produit acheté. Ces trois villes ne forment pas un échantillon représentatif, et ce n’est pas leur fonction. Elles offrent trois rapports contrastés à la France&nbsp;: une métropole latino-américaine et caribéenne, une ville balnéaire aisée au public saisonnier, et une ville universitaire du Sud. Choisissez une ville pour découvrir ce que nous avons trouvé.</p>
+          <p>Pour comparer des lieux très différents, nous avons appliqué la même grille partout, d’abord au lieu lui-même, puis à chaque produit acheté. Ces trois villes ne forment pas un échantillon représentatif, et ce n’est pas leur fonction. Elles offrent trois rapports contrastés à la France, celui d’une métropole latino-américaine et caribéenne, celui d’une ville balnéaire aisée au public saisonnier et celui d’une ville universitaire du Sud. Choisissez une ville pour découvrir ce que nous avons trouvé.</p>
           <nav class="site-nav" aria-label="Explorer les villes" style="margin-top:20px;">
             <a href="miami.html">Miami</a>
             <a href="naples.html">Naples</a>
