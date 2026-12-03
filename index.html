@@ -18,13 +18,20 @@
 
       .hero .topbar { position: relative; z-index: 5; }
 
-      .hero .title {
-        position: absolute; z-index: 2; top: 15%; left: 24px; width: calc(42.2vw - 56px); margin: 0;
-        font-size: clamp(2.6rem, 5.7vw, 6.4rem); font-weight: 500; line-height: 0.82;
-        letter-spacing: -0.08em; text-transform: uppercase;
+      /* Titre et question forment une seule colonne, decalee vers la droite
+         pour se rapprocher de la photo sans jamais la toucher. */
+      .hero-text {
+        position: absolute; z-index: 2; top: 15%; left: 4.5vw;
+        width: calc(37.7vw - 32px);
         transform: translateY(calc(var(--progress) * -24px));
         opacity: calc(1 - var(--progress) * 0.25);
         will-change: transform, opacity;
+      }
+
+      .hero .title {
+        margin: 0;
+        font-size: clamp(2.4rem, 5.4vw, 6rem); font-weight: 500; line-height: 0.82;
+        letter-spacing: -0.08em; text-transform: uppercase;
       }
 
       .hero .title span { display: block; }
@@ -47,12 +54,9 @@
       }
 
       .hero .question {
-        position: absolute; z-index: 4; bottom: 13%; left: 24px; width: min(36vw, 500px); margin: 0;
-        font-size: clamp(1.05rem, 1.75vw, 1.6rem); font-weight: 450;
-        line-height: 1.18; letter-spacing: -0.04em;
-        transform: translateY(calc((1 - var(--progress)) * 36px));
-        opacity: calc(0.62 + var(--progress) * 0.38);
-        will-change: transform, opacity;
+        margin: 24px 0 0;
+        font-size: clamp(1rem, 1.5vw, 1.4rem); font-weight: 450;
+        line-height: 1.22; letter-spacing: -0.035em;
       }
 
 
@@ -64,11 +68,7 @@
 
       .scroll-hint::before { content: ""; width: 48px; height: 1px; background: currentColor; }
 
-      #projet { max-width: 740px; margin: 0 auto; }
       #projet > h2 { font-size: clamp(1.8rem, 3.2vw, 2.7rem); margin-bottom: 14px; }
-      #projet .prose { max-width: none; font-size: 1.15rem; line-height: 1.6; }
-      #projet .prose p { margin: 0 0 20px; }
-      #projet .prose .lede { font-size: 1.32rem; line-height: 1.45; }
 
       /* Sous 860px la navigation passe sur deux lignes : le héros en position
          absolue chevauchait le titre. On repasse donc en flux normal. */
@@ -78,9 +78,8 @@
           position: static; height: auto; min-height: 0;
           padding: 16px 16px 48px; overflow: visible;
         }
-        .hero .title,
-        .photo-main,
-        .hero .question {
+        .hero-text,
+        .photo-main {
           position: static; width: auto; max-width: none;
           transform: none; opacity: 1;
         }
@@ -90,12 +89,12 @@
           letter-spacing: -0.06em; line-height: 0.88;
         }
         .photo-main { margin: 26px 0 0; aspect-ratio: 4 / 3; box-shadow: 0 14px 34px rgba(22, 26, 66, 0.18); }
-        .hero .question { margin: 24px 0 0; font-size: 1.05rem; line-height: 1.25; }
+        .hero .question { margin: 22px 0 0; font-size: 1.1rem; line-height: 1.3; }
         .scroll-hint { display: none; }
       }
 
       @media (prefers-reduced-motion: reduce) {
-        .hero .title, .photo-main, .hero .question, .scroll-hint { transform: none; opacity: 1; }
+        .hero-text, .photo-main, .scroll-hint { transform: none; opacity: 1; }
       }
     </style>
   </head>
@@ -111,31 +110,33 @@
             <a href="durham.html">Durham</a>
             <a href="apropos.html">À propos</a>
             <a href="conclusions.html">Nos conclusions</a>
-            <a href="quiz.html">Quiz</a>
+            <a href="quiz.html">Petit jeu</a>
           </nav>
         </header>
 
-        <h1 class="title">
-          <span>La pâtisserie</span>
-          <span>française</span>
-          <span>au prisme de</span>
-          <span>trois villes</span>
-        </h1>
+        <div class="hero-text">
+          <h1 class="title">
+            <span>La pâtisserie</span>
+            <span>française</span>
+            <span>au prisme de</span>
+            <span>trois villes</span>
+          </h1>
+
+          <p class="question">
+            Comment les boulangers et les pâtisseries réinterprètent-ils la tradition française pour exprimer leur culture et s’adapter aux goûts de leur clientèle locale&nbsp;?
+          </p>
+        </div>
 
         <figure class="photo-main">
           <img src="images/hero-breads-pastries.jpg" alt="Assortiment de pains, viennoiseries, tartes, macarons et biscuits" />
         </figure>
-
-        <p class="question">
-          Comment les boulangers et les pâtisseries réinterprètent-ils la tradition française pour exprimer leur culture et s’adapter aux goûts de leur clientèle locale&nbsp;?
-        </p>
 
 
         <div class="scroll-hint">Faire défiler</div>
       </main>
     </div>
 
-    <div class="shell">
+    <div class="shell centre">
       <section class="band" id="projet">
         <h2>Ce que nous avons cherché à comprendre</h2>
         <div class="prose">

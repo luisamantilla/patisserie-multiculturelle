@@ -3,11 +3,19 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Quiz, Pâtisserie en mouvement</title>
+    <title>Petit jeu, Pâtisserie en mouvement</title>
     <link rel="stylesheet" href="site.css" />
+    <style>
+      /* Le petit jeu doit etre jouable sans faire defiler : titre plus
+         compact et grille de reponses plus large que le reste du site. */
+      .quiz-head { padding: 40px 0 26px; margin: 0 auto; text-align: center; max-width: 100%; }
+      .quiz-head h1 { max-width: 16ch; margin: 0 auto; font-size: clamp(2.2rem, 4.4vw, 3.4rem); line-height: 0.95; }
+      .quiz-head .lede { max-width: 46ch; margin: 16px auto 0; font-size: clamp(1.05rem, 1.4vw, 1.25rem); }
+      .quiz-band { max-width: 880px; }
+    </style>
   </head>
   <body>
-    <div class="shell">
+    <div class="shell centre">
       <header class="topbar">
         <a class="brand" href="index.html">Pâtisserie en mouvement</a>
         <nav class="site-nav" aria-label="Navigation principale">
@@ -17,15 +25,15 @@
           <a href="durham.html">Durham</a>
           <a href="apropos.html">À propos</a>
           <a href="conclusions.html">Nos conclusions</a>
-          <a href="quiz.html" aria-current="page">Quiz</a>
+          <a href="quiz.html" aria-current="page">Petit jeu</a>
         </nav>
       </header>
-      <div class="page-head">
+      <div class="page-head quiz-head">
         <h1>Quelle pâtisserie êtes-vous&nbsp;?</h1>
-        <p class="lede">Cinq questions, puis une adresse et un produit à aller chercher. Les résultats proviennent uniquement des produits que nous avons réellement documentés à Miami et à Naples.</p>
+        <p class="lede">Faites le test de personnalité et découvrez quelle pâtisserie est faite pour vous&nbsp;! Répondez aux cinq questions ci-dessous pour le savoir&nbsp;!</p>
       </div>
 
-      <section class="band" style="border-top:none;padding-top:0;">
+      <section class="band quiz-band" style="border-top:none;padding-top:0;">
         <div class="quiz" id="quiz" aria-live="polite"></div>
       </section>
     </div>
@@ -69,7 +77,7 @@
         },
         {
           cle: "format",
-          titre: "Dernière question&nbsp;: vous emportez quoi&nbsp;?",
+          titre: "Dernière question. Vous emportez quoi&nbsp;?",
           options: [
             { v: "viennoiserie", t: "Une viennoiserie", d: "Ça se mange debout, dans un sachet en papier." },
             { v: "sale", t: "Quelque chose de salé", d: "Ça remplace le déjeuner." },
@@ -105,7 +113,12 @@
 
       function rendreQuestion() {
         var q = QUESTIONS[etape];
-        var html = '<p class="quiz-progress">Question ' + (etape + 1) + " sur " + QUESTIONS.length + "</p>";
+        var html = '<div class="quiz-bar" aria-hidden="true">';
+        for (var i = 0; i < QUESTIONS.length; i++) {
+          html += '<span class="' + (i < etape ? "on" : i === etape ? "now" : "") + '"></span>';
+        }
+        html += "</div>";
+        html += '<p class="quiz-progress">Question ' + (etape + 1) + " sur " + QUESTIONS.length + "</p>";
         html += '<h2 class="quiz-question">' + q.titre + "</h2>";
         html += '<div class="quiz-options">';
         q.options.forEach(function (o) {
@@ -161,18 +174,21 @@
           : '<div class="result-media"><div class="placeholder tall">photo du produit</div></div>';
 
         quiz.innerHTML =
-          '<p class="quiz-progress">Votre résultat · ' + score + " critère" + (score > 1 ? "s" : "") + " sur " + QUESTIONS.length + '</p>' +
+          '<div class="quiz-reveal">' +
+          '<p class="quiz-progress">' + score + " critère" + (score > 1 ? "s" : "") + " sur " + QUESTIONS.length + " en commun</p>" +
           '<div class="quiz-result">' + media +
-          "<div><h2>" + p.nom + "</h2>" +
+          '<div><p class="result-kicker">Vous êtes</p>' +
+          "<h2>" + p.nom + "</h2>" +
           '<p class="result-city">' + b.nom + " · " + m.entree.ville + "</p>" +
           (p.prix ? "<p>" + p.prix + "</p>" : "") +
           "<p>" + (b.resume || "") + "</p>" +
           '<p class="result-why">' + phrase + "</p>" +
-          '<p><a class="btn" href="' + b.page + '">Lire la visite de ' + b.nom + "</a></p>" +
-          '<p><button class="btn" type="button" id="recommencer">Recommencer</button></p>' +
+          '<p><a class="btn btn-fort" href="' + b.page + '">Lire la visite de ' + b.nom + "</a> " +
+          '<button class="btn" type="button" id="recommencer">Rejouer</button></p>' +
           "</div></div>" +
-          '<p class="map-note" style="margin-top:22px;">Les propositions portent sur les ' + CATALOGUE.length +
-          ' produits documentés à Miami et à Naples. <span class="placeholder-inline">à étendre</span> Les produits de Durham seront ajoutés après le terrain.</p>';
+          '<p class="quiz-foot">Les propositions portent sur les ' + CATALOGUE.length +
+          ' produits documentés à Miami et à Naples. <span class="placeholder-inline">à étendre</span> Les produits de Durham seront ajoutés après le terrain.</p>' +
+          "</div>";
       }
 
       quiz.addEventListener("click", function (e) {
