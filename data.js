@@ -102,10 +102,17 @@ window.SITE_DATA = {
               profil: { texture: "feuillete", moment: "matin", gout: "classique", origine: "france", format: "viennoiserie" }
             },
             {
-              id: "quiches",
-              nom: "Quiches poireaux et épinards",
-              prix: "7,50 $ chacune",
+              id: "quiche-poireaux",
+              nom: "Quiche aux poireaux",
+              prix: "7,50 $",
               photo: "images/a-classer-9446.jpg",
+              profil: { texture: "feuillete", moment: "midi", gout: "classique", origine: "france", format: "sale" }
+            },
+            {
+              id: "quiche-epinards",
+              nom: "Quiche aux épinards et à la feta",
+              prix: "7,50 $",
+              photo: "images/labaguette-quiche-epinards-feta.jpg",
               profil: { texture: "feuillete", moment: "midi", gout: "classique", origine: "france", format: "sale" }
             },
             {
