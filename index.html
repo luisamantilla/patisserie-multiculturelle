@@ -35,13 +35,13 @@
       .hero .title span { display: block; }
 
       .photo-main {
-        position: absolute; z-index: 0; top: 17%; left: 38vw; right: auto;
-        width: min(59vw, 960px); aspect-ratio: 4 / 3; margin: 0;
+        position: absolute; z-index: 0; top: 17%; left: 38.8vw; right: auto;
+        width: min(57vw, 920px); aspect-ratio: 4 / 3; margin: 0;
         overflow: hidden; background: #d1d4df;
         transform:
           translateY(calc(var(--progress) * -30px))
           rotate(calc(-1deg + var(--progress) * 1.4deg))
-          scale(calc(1 + var(--progress) * 0.07));
+          scale(calc(1 + var(--progress) * 0.03));
         box-shadow: 0 22px 55px rgba(22, 26, 66, 0.18);
         will-change: transform;
       }
@@ -53,7 +53,7 @@
 
       .hero .question {
         margin: 24px 0 0;
-        font-size: clamp(1rem, 1.5vw, 1.4rem); font-weight: 450;
+        font-size: clamp(1rem, 1.5vw, 1.4rem); font-weight: 400;
         line-height: 1.22; letter-spacing: -0.035em;
       }
 
@@ -68,10 +68,11 @@
 
       #projet > h2 { font-size: clamp(1.8rem, 3.2vw, 2.7rem); margin-bottom: 14px; }
 
-      /* Le texte reprend la marge gauche du titre du heros : une seule
-         composition, alignee a gauche, au plus pres de la photo. */
+      /* La section du projet se lit en une colonne centree, largement
+         degagee sur les cotes. */
       .shell { max-width: none; padding-left: 4.5vw; padding-right: 4.5vw; }
-      #projet, #projet > h2, #projet .prose { margin-left: 0; text-align: left; }
+      #projet { max-width: var(--measure); margin: 0 auto; padding: 52px 0 10px; }
+      #projet > h2, #projet .prose { margin-left: auto; margin-right: auto; }
 
       /* Sous 860px la navigation passe sur deux lignes : le héros en position
          absolue chevauchait le titre. On repasse donc en flux normal. */
