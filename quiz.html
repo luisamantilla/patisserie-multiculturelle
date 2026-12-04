@@ -29,8 +29,8 @@
     </header>
     <div class="shell centre">
       <div class="page-head quiz-head">
-        <h1>Quelle pâtisserie êtes-vous?</h1>
-        <p class="lede">Faites le test de personnalité et découvrez quelle pâtisserie est faite pour vous! Répondez aux cinq questions ci-dessous pour le savoir!</p>
+        <h1>Quelle pâtisserie êtes-vous&nbsp;?</h1>
+        <p class="lede">Répondez à cinq questions pour découvrir la pâtisserie qui vous ressemble le plus.</p>
       </div>
 
       <section class="band quiz-band" style="border-top:none;padding-top:0;">
@@ -42,7 +42,7 @@
       var QUESTIONS = [
         {
           cle: "texture",
-          titre: "Quelle texture préférez-vous?",
+          titre: "Quelle texture préférez-vous&nbsp;?",
           options: [
             { v: "feuillete", t: "Croustillante" },
             { v: "moelleux", t: "Moelleuse" }
@@ -50,7 +50,7 @@
         },
         {
           cle: "moment",
-          titre: "Quand allez-vous à la boulangerie?",
+          titre: "À quel moment allez-vous à la boulangerie&nbsp;?",
           options: [
             { v: "matin", t: "Le matin" },
             { v: "midi", t: "À midi" },
@@ -59,7 +59,7 @@
         },
         {
           cle: "gout",
-          titre: "Vous choisissez quoi?",
+          titre: "Que choisissez-vous le plus souvent&nbsp;?",
           options: [
             { v: "classique", t: "Un grand classique" },
             { v: "aventureux", t: "Quelque chose de nouveau" }
@@ -67,7 +67,7 @@
         },
         {
           cle: "origine",
-          titre: "Quels parfums aimez-vous?",
+          titre: "Quels parfums aimez-vous&nbsp;?",
           options: [
             { v: "france", t: "Le beurre et le chocolat" },
             { v: "latine", t: "La mangue et la goyave" },
@@ -78,7 +78,7 @@
         },
         {
           cle: "format",
-          titre: "Vous emportez quoi?",
+          titre: "Qu’emportez-vous&nbsp;?",
           options: [
             { v: "viennoiserie", t: "Un croissant" },
             { v: "sale", t: "Quelque chose de salé" },
@@ -90,11 +90,11 @@
       ];
 
       var LIBELLES = {
-        feuillete: "le croustillant", moelleux: "le moelleux",
-        matin: "le matin", midi: "le midi", apresmidi: "l'après-midi",
-        classique: "les classiques", aventureux: "la nouveauté",
-        france: "le beurre et le chocolat", latine: "la mangue et la goyave", asie: "le thé vert et le riz", americaine: "la cannelle et la citrouille", moyenorient: "les herbes et le fromage frais",
-        viennoiserie: "le croissant", sale: "le salé", tarte: "la tarte", gateau: "le gâteau", pain: "le pain"
+        feuillete: "sa texture croustillante", moelleux: "sa texture moelleuse",
+        matin: "son côté idéal le matin", midi: "son côté idéal à midi", apresmidi: "son côté idéal l’après-midi",
+        classique: "son caractère classique", aventureux: "son côté inattendu",
+        france: "ses saveurs de beurre et de chocolat", latine: "ses saveurs de mangue et de goyave", asie: "ses saveurs de thé vert et de riz", americaine: "ses saveurs de cannelle et de citrouille", moyenorient: "ses saveurs d’herbes et de fromage frais",
+        viennoiserie: "son format de viennoiserie", sale: "son côté salé", tarte: "son format de tarte", gateau: "son format de gâteau", pain: "son format de pain"
       };
 
       var quiz = document.querySelector("#quiz");
@@ -135,7 +135,7 @@
 
       function calculer() {
         if (!CATALOGUE.length) {
-          quiz.innerHTML = '<p class="placeholder-inline">Les données des produits sont introuvables.</p>';
+          quiz.innerHTML = '<p>Les données des produits sont indisponibles.</p>';
           return;
         }
         var meilleurScore = -1;
@@ -167,24 +167,24 @@
         var b = m.entree.boulangerie;
         var raisons = m.communs.map(function (c) { return LIBELLES[reponses[c]]; });
         var phrase = raisons.length
-          ? "Vous avez choisi " + raisons.slice(0, -1).join(", ") + (raisons.length > 1 ? " et " : "") + raisons.slice(-1) + "."
+          ? "Ce produit vous ressemble par " + raisons.slice(0, -1).join(", ") + (raisons.length > 1 ? " et " : "") + raisons.slice(-1) + "."
           : "Aucune de vos réponses ne correspondait exactement, voici la proposition la plus proche.";
 
         var media = p.photo
           ? '<div class="result-media"><img src="' + p.photo + '" alt="' + p.nom + '" /></div>'
-          : '<div class="result-media"><div class="placeholder tall">photo du produit</div></div>';
+          : '<div class="result-media"><div class="placeholder tall">Image indisponible</div></div>';
 
         quiz.innerHTML =
           '<div class="quiz-reveal">' +
-          '<p class="result-score">' + score + " critère" + (score > 1 ? "s" : "") + " sur " + QUESTIONS.length + " en commun</p>" +
+          '<p class="result-score">Ce résultat correspond à ' + score + " de vos " + QUESTIONS.length + " réponses.</p>" +
           '<div class="quiz-result">' + media +
-          '<div><p class="result-kicker">Vous êtes</p>' +
+          '<div class="result-copy"><p class="result-kicker">Vous êtes…</p>' +
           "<h2>" + p.nom + "</h2>" +
           '<p class="result-city">' + b.nom + " à " + m.entree.ville + "</p>" +
-          (p.prix ? "<p>" + p.prix + "</p>" : "") +
+          (p.prix ? '<p class="result-price">' + p.prix + "</p>" : "") +
           '<p class="result-why">' + phrase + "</p>" +
-          '<p><a class="btn btn-fort" href="' + b.page + '">Lire la visite de ' + b.nom + "</a> " +
-          '<button class="btn" type="button" id="recommencer">Rejouer</button></p>' +
+          '<div class="result-actions"><a class="btn btn-fort" href="' + b.page + '">Lire la visite de ' + b.nom + "</a> " +
+          '<button class="btn" type="button" id="recommencer">Rejouer</button></div>' +
           "</div></div>" +
           "</div>";
       }

@@ -62,7 +62,14 @@ img { max-width: 100%; display: block; }
   font-size: 13px;
 }
 
-.site-nav { display: flex; flex-wrap: wrap; gap: 20px; }
+.site-nav {
+  display: flex;
+  flex: 1 1 620px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 12px 20px;
+  max-width: 100%;
+}
 
 .site-nav a {
   border-bottom: 1px solid transparent;
@@ -139,7 +146,7 @@ section { scroll-margin-top: 24px; }
   gap: 28px 40px;
 }
 
-/* ---------- Emplacements à compléter ---------- */
+/* ---------- États de contenu indisponible ---------- */
 
 .placeholder {
   display: flex;
@@ -180,8 +187,7 @@ section { scroll-margin-top: 24px; }
 }
 .author-photo figcaption { margin-top: 7px; font-size: 14px; opacity: 0.78; }
 
-/* Les mentions « à compléter » se lisent comme une note de rédaction
-   dans le texte, pas comme une étiquette collée par-dessus. */
+/* Traitement discret des informations temporairement indisponibles. */
 .placeholder-inline {
   color: var(--violet);
   border-bottom: 1px dotted rgba(99, 84, 165, 0.45);
@@ -321,7 +327,7 @@ blockquote small { display: block; margin-top: 7px; font-size: 15px; opacity: 0.
    Registre volontairement different du reste du site : gros titres,
    cartes epaisses, couleur franche. */
 
-.quiz { max-width: 860px; margin: 0 auto; text-align: center; }
+.quiz { width: 100%; max-width: 860px; margin: 0 auto; text-align: center; }
 
 .quiz-bar { display: flex; justify-content: center; gap: 7px; margin: 0 0 18px; }
 .quiz-bar span {
@@ -380,7 +386,7 @@ blockquote small { display: block; margin-top: 7px; font-size: 15px; opacity: 0.
 .quiz-option b { display: block; font-size: 1.4rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; }
 .quiz-option span { display: block; margin-top: 9px; font-size: 1.05rem; line-height: 1.35; opacity: 0.78; }
 
-.quiz-reveal { animation: quiz-pop 420ms cubic-bezier(0.2, 0.9, 0.3, 1.3) both; }
+.quiz-reveal { width: 100%; margin: 0 auto; animation: quiz-pop 420ms cubic-bezier(0.2, 0.9, 0.3, 1.3) both; }
 
 @keyframes quiz-pop {
   from { opacity: 0; transform: scale(0.9) translateY(18px); }
@@ -389,19 +395,25 @@ blockquote small { display: block; margin-top: 7px; font-size: 15px; opacity: 0.
 
 .quiz-result {
   display: grid; justify-items: center; gap: 24px;
+  width: 100%; max-width: 860px; margin: 0 auto;
   padding: 34px 26px 30px;
   border-radius: 28px;
   background: var(--milk);
   box-shadow: 0 10px 0 rgba(99, 84, 165, 0.35);
+  text-align: center;
 }
 
 .quiz-result .result-media { width: min(320px, 100%); aspect-ratio: 4 / 5; overflow: hidden; border-radius: 22px; background: #d1d4df; }
 .quiz-result .result-media img { width: 100%; height: 100%; object-fit: cover; }
+.quiz-result .result-copy { width: min(100%, 640px); margin: 0 auto; text-align: center; }
 .quiz-result .result-kicker { margin: 0; font-size: 15px; font-weight: 700; text-align: center; color: var(--violet); }
-.quiz-result h2 { margin: 6px 0 4px; font-size: clamp(2rem, 4.6vw, 3rem); font-weight: 700; letter-spacing: -0.045em; line-height: 1.05; }
+.quiz-result h2 { max-width: 100%; margin: 6px auto 4px; overflow-wrap: anywhere; font-size: clamp(2rem, 4.6vw, 3rem); font-weight: 700; letter-spacing: -0.045em; line-height: 1.05; text-align: center; }
 .quiz-result .result-city { margin: 0 0 14px; font-size: 15px; font-weight: 700; text-align: center; color: var(--violet); }
-.quiz-result p { font-size: 1.15rem; line-height: 1.55; max-width: 52ch; }
+.quiz-result p { max-width: 52ch; margin-left: auto; margin-right: auto; font-size: 1.15rem; line-height: 1.55; text-align: center; }
+.quiz-result .result-price { margin-top: 0; margin-bottom: 0; }
 .quiz-result .result-why { margin: 14px auto 0; padding: 18px 22px; border-radius: 18px; background: var(--tint-strong); font-weight: 600; }
+.result-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; margin-top: 22px; }
+.result-actions .btn { margin-top: 0; }
 
 .btn {
   display: inline-block;
@@ -430,11 +442,22 @@ blockquote small { display: block; margin-top: 7px; font-size: 15px; opacity: 0.
 
 @media (max-width: 860px) {
   .shell { padding: 16px 16px 72px; }
+  .topbar { justify-content: center; text-align: center; }
+  .topbar .brand { flex: 1 0 100%; }
+  .site-nav { flex: 1 1 100%; justify-content: center; gap: 10px 16px; }
   .bakery-hero { grid-template-columns: 1fr; gap: 22px; padding-top: 36px; }
   .product { grid-template-columns: 1fr; gap: 18px; }
   .product-photo { aspect-ratio: 4 / 3; max-width: 420px; }
   .page-head { padding-top: 48px; }
   #map { height: 340px; }
+  .quiz-result { padding: 28px 18px 26px; }
+}
+
+@media (max-width: 480px) {
+  .topbar { padding-inline: 16px; }
+  .site-nav { gap: 8px 12px; font-size: 11px; }
+  .quiz-options { grid-template-columns: 1fr; }
+  .result-actions { flex-direction: column; }
 }
 
 @media (prefers-reduced-motion: reduce) {

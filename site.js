@@ -6,7 +6,7 @@
   function etoiles(note) {
     if (!note) {
       return '<span class="rating is-missing"><span class="stars" aria-hidden="true">★★★★★</span>' +
-        '<span class="rating-value placeholder-inline">note à relever</span></span>';
+        '<span class="rating-value">Note indisponible</span></span>';
     }
     var pct = (note.valeur / 5) * 100;
     var libelle = note.valeur.toFixed(1).replace(".", ",") + " sur 5";
@@ -19,10 +19,10 @@
   function carteBoulangerie(b) {
     var media = b.photo
       ? '<div class="card-media"><img src="' + b.photo + '" alt="' + b.nom + '" loading="lazy" /></div>'
-      : '<div class="card-media"><div class="placeholder">photo de la boulangerie</div></div>';
+      : '<div class="card-media"><div class="placeholder">Image indisponible</div></div>';
     var resume = b.resume
       ? "<p>" + b.resume + "</p>"
-      : '<p><span class="placeholder-inline">présentation à écrire après le terrain</span></p>';
+      : '<p>Présentation indisponible.</p>';
     return '<a class="bakery-card" href="' + b.page + '">' + media +
       '<div class="card-body"><h3>' + b.nom + "</h3>" + etoiles(b.note) + resume +
       '<span class="card-go">Lire la visite →</span></div></a>';
