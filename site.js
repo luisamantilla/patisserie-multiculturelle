@@ -9,10 +9,10 @@
         '<span class="rating-value placeholder-inline">note à relever</span></span>';
     }
     var pct = (note.valeur / 5) * 100;
-    var libelle = note.valeur.toFixed(1).replace(".", ",") + " sur 5 d'après " + note.avis + " avis Google, relevés " + note.releve;
+    var libelle = note.valeur.toFixed(1).replace(".", ",") + " sur 5";
     return '<span class="rating" title="' + libelle + '">' +
       '<span class="stars" aria-hidden="true">★★★★★<span style="width:' + pct.toFixed(1) + '%">★★★★★</span></span>' +
-      '<span class="rating-value">' + note.valeur.toFixed(1).replace(".", ",") + "/5 · " + note.avis + ' avis</span>' +
+      '<span class="rating-value">' + note.valeur.toFixed(1).replace(".", ",") + "/5</span>" +
       '<span class="visually-hidden">' + libelle + "</span></span>";
   }
 

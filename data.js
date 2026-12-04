@@ -1,6 +1,6 @@
 /* Source unique des données du site : villes, boulangeries et produits.
    La carte, les pages de ville et le quiz lisent toutes ce fichier.
-   note: null signifie que la note Google n'a pas encore été relevée.
+   note: null signifie qu'il n'y a pas encore de note.
    coordsApprox: true signifie que le point doit être vérifié avant publication. */
 
 window.SITE_DATA = {
@@ -19,7 +19,7 @@ window.SITE_DATA = {
           adresse: "Downtown Miami",
           coords: [25.7745, -80.1952],
           coordsApprox: true,
-          note: { valeur: 4.7, avis: 85, releve: "début décembre 2026" },
+          note: { valeur: 4.7 },
           resume: "Une boulangerie où les traditions française, cubaine et asiatique se rencontrent et se transforment mutuellement.",
           photo: "assets/flagler/storefront.jpg",
           produits: [
@@ -50,7 +50,7 @@ window.SITE_DATA = {
           adresse: "Biscayne Boulevard, Miami",
           coords: [25.812, -80.186],
           coordsApprox: true,
-          note: { valeur: 4.2, avis: 667, releve: "début décembre 2026" },
+          note: { valeur: 4.2 },
           resume: "Une boulangerie familiale où la mémoire vénézuélienne rencontre la technique française et la culture contemporaine de Miami.",
           photo: "assets/caracas/interior-hero.jpg",
           produits: [
@@ -90,7 +90,7 @@ window.SITE_DATA = {
           adresse: "3560 Tamiami Trail East, Naples",
           coords: [26.1253, -81.7598],
           coordsApprox: true,
-          note: { valeur: 4.4, avis: 423, releve: "fin novembre 2026" },
+          note: { valeur: 4.4 },
           resume: "Un bistro français. Son marché du samedi matin réunit des habitués autour des pâtisseries de Valérie.",
           photo: "images/labaguette-facade.jpg",
           produits: [
@@ -130,7 +130,7 @@ window.SITE_DATA = {
           adresse: "3756 Tamiami Trail North, Naples",
           coords: [26.1869, -81.8012],
           coordsApprox: true,
-          note: { valeur: 4.7, avis: 276, releve: "fin novembre 2026" },
+          note: { valeur: 4.7 },
           resume: "Un café tenu par Anthony et Sandie. Ils connaissent beaucoup de clients par leur prénom, et la Normandie rencontre ici l'Amérique latine.",
           photo: "images/normandie-marche.jpg",
           produits: [
@@ -173,7 +173,7 @@ window.SITE_DATA = {
           adresse: "4823 Meadow Drive, suite 115, Durham",
           coords: [35.8983, -78.8945],
           coordsApprox: false,
-          note: { valeur: 4.9, avis: 330, releve: "début décembre 2026" },
+          note: { valeur: 4.9 },
           resume: "Une pâtisserie algérienne et française cachée derrière un centre commercial. Le zaatar et la fleur d'oranger passent par le feuilletage français.",
           photo: "images/larecette-vitrine.webp",
           produits: [
@@ -205,7 +205,7 @@ window.SITE_DATA = {
           adresse: "111 W Parrish St, Durham, NC 27701",
           coords: [35.9957, -78.9007],
           coordsApprox: false,
-          note: { valeur: 4.8, avis: 369, releve: "début décembre 2026" },
+          note: { valeur: 4.8 },
           resume: "Une petite boulangerie du centre-ville, avec un grand four à bois. La technique française y est un savoir-faire normal.",
           photo: "images/loaf-devanture.webp",
           produits: [
