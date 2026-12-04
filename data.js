@@ -91,7 +91,7 @@ window.SITE_DATA = {
           coords: [26.1253, -81.7598],
           coordsApprox: true,
           note: { valeur: 4.4 },
-          resume: "Un bistro français. Son marché du samedi matin réunit des habitués autour des pâtisseries de Valérie.",
+          resume: "Un bistro français. Son marché du samedi matin réunit des clients qui viennent souvent, autour des pâtisseries de Valérie.",
           photo: "images/labaguette-facade.jpg",
           produits: [
             {
