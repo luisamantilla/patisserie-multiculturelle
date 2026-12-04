@@ -135,18 +135,18 @@ window.SITE_DATA = {
           photo: "images/normandie-marche.jpg",
           produits: [
             {
+              id: "friand-mangue",
+              nom: "Friand mangue et chutney",
+              prix: "$5.50",
+              photo: "images/normandie-mangue.jpg",
+              profil: { texture: "feuillete", moment: "midi", gout: "aventureux", origine: "latine", format: "sale" }
+            },
+            {
               id: "friand-goyave",
               nom: "Friand goyave et fromage frais",
               prix: "$4.50",
               photo: "images/normandie-goyave.jpg",
               profil: { texture: "feuillete", moment: "matin", gout: "aventureux", origine: "latine", format: "viennoiserie" }
-            },
-            {
-              id: "chausson-mangue",
-              nom: "Chausson mangue et chutney",
-              prix: "$5.50",
-              photo: "images/normandie-mangue.jpg",
-              profil: { texture: "feuillete", moment: "midi", gout: "aventureux", origine: "latine", format: "sale" }
             },
             {
               id: "tarte-normande",
